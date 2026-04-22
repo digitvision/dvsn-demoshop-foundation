@@ -10,3 +10,7 @@
 # 1.0.2
 
 - added regenerateSeoUrls method to base service
+
+# 1.0.3
+
+- fixed regenerateSeoUrls method within base service

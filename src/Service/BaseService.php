@@ -904,4 +904,17 @@ class BaseService
 
         return $salesChannel;
     }
+
+    public function regenerateSeoUrls(): void
+    {
+        /** @var \Shopware\Core\Content\Seo\SeoUrlUpdater $seoUrlUpdater */
+        $seoUrlUpdater = $this->container->get(\Shopware\Core\Content\Seo\SeoUrlUpdater::class);
+
+        $liveVersion = \Shopware\Core\Framework\Uuid\Uuid::fromHexToBytes(\Shopware\Core\Defaults::LIVE_VERSION);
+        $productIds  = $connection->fetchFirstColumn('SELECT LOWER(HEX(id)) FROM product WHERE version_id = ?', [$liveVersion]);
+        $categoryIds = $connection->fetchFirstColumn('SELECT LOWER(HEX(id)) FROM category WHERE version_id = ?', [$liveVersion]);
+
+        if ($productIds)  $seoUrlUpdater->update(\Shopware\Storefront\Framework\Seo\SeoUrlRoute\ProductPageSeoUrlRoute::ROUTE_NAME, $productIds);
+        if ($categoryIds) $seoUrlUpdater->update(\Shopware\Storefront\Framework\Seo\SeoUrlRoute\NavigationPageSeoUrlRoute::ROUTE_NAME, $categoryIds);
+    }
 }

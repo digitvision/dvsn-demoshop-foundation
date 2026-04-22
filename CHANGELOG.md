@@ -6,3 +6,7 @@
 
 - disabled shopware services within settings
 - removed every app for every disabled setting
+
+# 1.0.2
+
+- added regenerateSeoUrls method to base service

@@ -3,26 +3,29 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
     <services>
-        <service id="Dvsn\DemoshopFoundation\Storefront\Controller\HomeController" public="true">
-            <argument type="service" id="dvsn_demoshop_foundation_home_element.repository"/>
-            <argument type="service" id="sales_channel.product.repository" />
-            <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader"/>
+        <service id="Dvsn\DemoshopFoundation\Storefront\Controller\Content\ContentController" public="true">
+            <argument type="service" id="Dvsn\DemoshopFoundation\Storefront\Page\Content\ContentPageLoader"/>
             <call method="setContainer">
                 <argument type="service" id="service_container"/>
             </call>
         </service>
 
-        <service id="Dvsn\DemoshopFoundation\Storefront\Controller\ContentController" public="true">
-            <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader"/>
+        <service id="Dvsn\DemoshopFoundation\Storefront\Controller\Home\HomeController" public="true">
+            <argument type="service" id="Dvsn\DemoshopFoundation\Storefront\Page\Home\HomePageLoader"/>
             <call method="setContainer">
                 <argument type="service" id="service_container"/>
             </call>
         </service>
 
-        <service id="Dvsn\DemoshopFoundation\Storefront\Controller\TestController" public="true">
-            <call method="setContainer">
-                <argument type="service" id="service_container"/>
-            </call>
+        <service id="Dvsn\DemoshopFoundation\Storefront\Page\Content\ContentPageLoader">
+            <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader"/>
+            <argument type="service" id="translator"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Storefront\Page\Home\HomePageLoader">
+            <argument type="service" id="Shopware\Storefront\Page\GenericPageLoader"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\HomeElement\HomeElementLoaderService"/>
+            <argument type="service" id="translator"/>
         </service>
     </services>
 </container>

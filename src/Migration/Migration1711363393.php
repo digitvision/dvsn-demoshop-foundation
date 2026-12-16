@@ -7,7 +7,6 @@
  * @package   Shopware\Plugins\DvsnDemoshopFoundation
  * @copyright (c) 2024 digitvision
  */
-
 namespace Dvsn\DemoshopFoundation\Migration;
 
 use Doctrine\DBAL\Connection;

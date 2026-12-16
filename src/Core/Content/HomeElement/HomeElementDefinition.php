@@ -7,7 +7,6 @@
  * @package   Shopware\Plugins\DvsnDemoshopFoundation
  * @copyright (c) 2024 digitvision
  */
-
 namespace Dvsn\DemoshopFoundation\Core\Content\HomeElement;
 
 use Dvsn\DemoshopFoundation\Core\Content\HomeElement\Aggregate\HomeElementTranslation\HomeElementTranslationDefinition;

@@ -4,13 +4,8 @@
            xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
     <imports>
         <import resource="./services/service.xml"/>
-        <import resource="./services/decorator.xml"/>
         <import resource="./services/controller.xml"/>
         <import resource="./services/entity-definition.xml"/>
-        <import resource="./services/entity-extension.xml"/>
         <import resource="./services/subscriber.xml"/>
-        <import resource="./services/cart.xml"/>
-        <import resource="./services/command.xml"/>
-        <import resource="./services/scheduled-task.xml"/>
     </imports>
 </container>

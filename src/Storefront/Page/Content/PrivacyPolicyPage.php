@@ -7,7 +7,6 @@
  * @package   Shopware\Plugins\DvsnDemoshopFoundation
  * @copyright (c) 2024 digitvision
  */
-
 namespace Dvsn\DemoshopFoundation\Storefront\Page\Content;
 
 use Shopware\Storefront\Page\Page;

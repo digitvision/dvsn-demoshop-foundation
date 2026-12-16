@@ -7,73 +7,48 @@
  * @package   Shopware\Plugins\DvsnDemoshopFoundation
  * @copyright (c) 2024 digitvision
  */
-
 namespace Dvsn\DemoshopFoundation\Core\Content\HomeElement\Aggregate\HomeElementTranslation;
 
 use Dvsn\DemoshopFoundation\Core\Content\HomeElement\HomeElementEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\TranslationEntity;
 
+/**
+ * the translated payload of an element of the start page in one language
+ */
 class HomeElementTranslationEntity extends TranslationEntity
 {
+    /**
+     * @var array<string, mixed>|null
+     */
+    protected ?array $translatablePayload = null;
+
+    protected string $dvsnDemoshopFoundationHomeElementId;
+
+    protected ?HomeElementEntity $dvsnDemoshopFoundationHomeElement = null;
 
     /**
-     * @var array
+     * @return array<string, mixed>|null
      */
-    protected $translatablePayload;
-
-    /**
-     * @var HomeElementEntity
-     */
-    protected $homeElement;
-
-    /**
-     * @var string
-     */
-    protected $homeElementId;
-
-
-
-    public function getTranslatablePayload(): array
+    public function getTranslatablePayload(): ?array
     {
         return $this->translatablePayload;
     }
 
-
-
-    public function setTranslatablePayload(array $translatablePayload): void
+    /**
+     * @param array<string, mixed>|null $translatablePayload
+     */
+    public function setTranslatablePayload(?array $translatablePayload): void
     {
         $this->translatablePayload = $translatablePayload;
     }
 
-
-
-    public function getHomeElement(): HomeElementEntity
-    {
-        return $this->homeElement;
-    }
-
-
-
-    public function setHomeElement(HomeElementEntity $homeElement): void
-    {
-        $this->homeElement = $homeElement;
-    }
-
-
-
     public function getHomeElementId(): string
     {
-        return $this->homeElementId;
+        return $this->dvsnDemoshopFoundationHomeElementId;
     }
 
-
-
-    public function setHomeElementId(string $homeElementId): void
+    public function getHomeElement(): ?HomeElementEntity
     {
-        $this->homeElementId = $homeElementId;
+        return $this->dvsnDemoshopFoundationHomeElement;
     }
-
-
-
-
 }

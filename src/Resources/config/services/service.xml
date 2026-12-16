@@ -3,24 +3,190 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
     <services>
+        <!-- the three services the seed scripts of the demo shops fetch by their id -->
         <service id="Dvsn\DemoshopFoundation\Service\BaseService" public="true">
-            <argument type="service" id="service_container"/>
-            <argument type="service" id="Shopware\Core\System\SalesChannel\Context\SalesChannelContextFactory" />
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Context\ContextBuilderService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\LanguageLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\SalesChannelLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\TaxLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\RuleLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\CategoryLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\MediaFinderService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\RuleFinderService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\ProductFinderService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Catalog\CategoryCreatorService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Catalog\ProductCreatorService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Catalog\ProductStreamCreatorService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Catalog\SeoUrlWriterService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Customer\CustomerCreatorService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Promotion\PromotionCreatorService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\SalesChannel\SalesChannelCreatorService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Placeholder\PlaceholderPatcherService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\HomeElement\HomeElementWriterService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\OrderService" public="true">
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Order\OrderCreatorService"/>
         </service>
 
         <service id="Dvsn\DemoshopFoundation\Service\VariantService" public="true">
-            <argument type="service" id="service_container"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Catalog\VariantCreatorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Catalog\CategoryCreatorService">
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\CategoryLookupService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Catalog\MediaCreatorService">
             <argument type="service" id="Shopware\Core\Content\Media\MediaService"/>
             <argument>%dvsn.demoshop_foundation.path%</argument>
         </service>
 
-        <service id="Dvsn\DemoshopFoundation\Service\OrderService" public="true">
+        <service id="Dvsn\DemoshopFoundation\Service\Catalog\ProductCreatorService">
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\MediaFinderService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\SalesChannelLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\TaxLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\LanguageLookupService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Catalog\ProductStreamCreatorService">
+            <argument type="service" id="product_stream.repository"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Catalog\SeoUrlWriterService">
+            <argument type="service" id="Shopware\Core\Content\Seo\SeoUrlUpdater"/>
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="category.repository"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Catalog\VariantCreatorService">
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="property_group.repository"/>
+            <argument type="service" id="property_group_option.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Catalog\MediaCreatorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Checkout\CheckoutNoticeService">
+            <argument type="service" id="translator"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Context\ContextBuilderService">
+            <argument type="service" id="Shopware\Core\System\SalesChannel\Context\SalesChannelContextFactory"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\CustomerLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\SalesChannelLookupService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Customer\CustomerCreatorService">
+            <argument type="service" id="customer.repository"/>
+            <argument type="service" id="customer_group.repository"/>
+            <argument type="service" id="salutation.repository"/>
+            <argument type="service" id="country.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\LanguageLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\SalesChannelLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\RandomSelectorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\HomeElement\HomeElementLoaderService">
+            <argument type="service" id="dvsn_demoshop_foundation_home_element.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\HomeElement\HomeElementTypeRegistryService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\HomeElement\HomeElementTypeRegistryService">
+            <argument type="tagged_iterator" tag="dvsn_demoshop_foundation.home_element_type"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\HomeElement\HomeElementWriterService">
+            <argument type="service" id="dvsn_demoshop_foundation_home_element.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\LanguageLookupService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\HomeElement\Type\AlertTypeService">
+            <tag name="dvsn_demoshop_foundation.home_element_type"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\HomeElement\Type\ContentTypeService">
+            <tag name="dvsn_demoshop_foundation.home_element_type"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\HomeElement\Type\ProductsTypeService">
+            <argument type="service" id="sales_channel.product.repository"/>
+            <tag name="dvsn_demoshop_foundation.home_element_type"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Lookup\CategoryLookupService">
+            <argument type="service" id="category.repository"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Lookup\CustomerLookupService">
+            <argument type="service" id="customer.repository"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Lookup\LanguageLookupService">
+            <argument type="service" id="language.repository"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Lookup\RuleLookupService">
+            <argument type="service" id="rule.repository"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Lookup\SalesChannelLookupService">
+            <argument type="service" id="sales_channel.repository"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Lookup\TaxLookupService">
+            <argument type="service" id="tax.repository"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Order\LineItemBuilderService">
+            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Order\OrderCreatorService">
             <argument type="service" id="Shopware\Core\Checkout\Cart\SalesChannel\CartService"/>
             <argument type="service" id="Shopware\Core\Checkout\Cart\SalesChannel\CartOrderRoute"/>
-            <argument type="service" id="customer.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Context\ContextBuilderService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\ProductFinderService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Order\LineItemBuilderService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\RandomSelectorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Placeholder\PlaceholderPatcherService">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\LanguageLookupService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Promotion\PromotionCreatorService">
+            <argument type="service" id="promotion.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\SalesChannelLookupService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Random\MediaFinderService">
+            <argument type="service" id="product_media.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\RandomSelectorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Random\ProductFinderService">
+            <argument type="service" id="sales_channel.product.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\RandomSelectorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Random\RandomSelectorService"/>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Random\RuleFinderService">
+            <argument type="service" id="rule.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Random\RandomSelectorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\SalesChannel\SalesChannelCreatorService">
             <argument type="service" id="sales_channel.repository"/>
-            <argument type="service" id="Dvsn\DemoshopFoundation\Service\BaseService"/>
-            <argument type="service" id="Shopware\Core\Checkout\Cart\Price\QuantityPriceCalculator"/>
+            <argument type="service" id="country.repository"/>
+            <argument type="service" id="payment_method.repository"/>
+            <argument type="service" id="shipping_method.repository"/>
+            <argument type="service" id="product_visibility.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\SalesChannelLookupService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lookup\LanguageLookupService"/>
         </service>
     </services>
 </container>

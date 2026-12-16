@@ -7,12 +7,15 @@
  * @package   Shopware\Plugins\DvsnDemoshopFoundation
  * @copyright (c) 2024 digitvision
  */
-
 namespace Dvsn\DemoshopFoundation\Setup\DataHolder;
 
+/**
+ * the document types the plugin delivers; it delivers none
+ */
 class Documents
 {
-    public static array $documentTypes = [];
-    public static array $documentBaseConfigs = [];
-    public static array $documentBaseConfigSalesChannels = [];
+    /**
+     * @var list<array<string, mixed>>
+     */
+    public const DOCUMENTS = [];
 }

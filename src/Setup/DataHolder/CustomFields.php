@@ -7,12 +7,20 @@
  * @package   Shopware\Plugins\DvsnDemoshopFoundation
  * @copyright (c) 2024 digitvision
  */
-
 namespace Dvsn\DemoshopFoundation\Setup\DataHolder;
 
-use Shopware\Core\System\CustomField\CustomFieldTypes;
-
+/**
+ * the custom field sets the plugin delivers; it delivers none
+ */
 class CustomFields
 {
-    public static array $customFields = [];
+    /**
+     * @var list<array<string, mixed>>
+     */
+    public const CUSTOM_FIELD_SETS = [];
+
+    /**
+     * @var list<array<string, mixed>>
+     */
+    public const REMOVED = [];
 }

@@ -6,13 +6,9 @@
  * @copyright (c) 2024 digitvision
  */
 
-import template from './sw-extension-card-base.html.twig';
-
 const { Component } = Shopware;
 
 Component.override('sw-extension-card-base', {
-    template,
-
     computed: {
         allowDisable() {
             return false;

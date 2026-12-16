@@ -7,59 +7,18 @@
  * @package   Shopware\Plugins\DvsnDemoshopFoundation
  * @copyright (c) 2024 digitvision
  */
-
 namespace Dvsn\DemoshopFoundation\Setup;
 
-use Exception;
-use Doctrine\DBAL\Connection;
-use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 
-class Uninstall
+/**
+ * runs on an uninstall. the plugin is the frame of a demo shop and has rebuilt the shop it is installed in, so the
+ * uninstall is refused, with or without data; the processors and their tables stay as in every plugin.
+ */
+class Uninstall extends Helper\AbstractLifecycle
 {
-    use Helper\TranslationTrait;
-    use Helper\SalesChannelTrait;
-
-    public function __construct(
-        protected readonly UninstallContext $context,
-        protected readonly Connection $connection,
-        protected readonly EntityRepository $customFieldSetRepository
-    ) {
-    }
-
-    public function uninstall(): void
+    public function uninstall(UninstallContext $context): void
     {
-        throw new \Exception('uninstall method not allowed');
-
-        if ($this->context->keepUserData()) {
-            return;
-        }
-
-        $this->removeDbTables();
-    }
-
-    private function removeDbTables(): void
-    {
-        $drop = implode(" \n ", array_map(
-            function($table) {return 'DROP TABLE IF EXISTS `' . $table . '`;';},
-            DataHolder\DbTables::$tables
-        ));
-
-        $query = '
-            SET FOREIGN_KEY_CHECKS=0;
-            ' . $drop . '
-            SET FOREIGN_KEY_CHECKS=1;
-        ';
-        $this->connection->executeStatement($query);
-
-        foreach (DataHolder\DbTables::$columns as $column) {
-            $split = explode('.', $column);
-
-            $query = 'ALTER TABLE `' . $split[0] . '` DROP COLUMN `' . $split[1] . '`;';
-            try {
-                $this->connection->executeStatement($query);
-            }
-            catch (Exception $exception) {}
-        }
+        throw new \RuntimeException('the demoshop foundation cannot be uninstalled, it has rebuilt this shop into a demo shop');
     }
 }

@@ -7,15 +7,17 @@
  * @package   Shopware\Plugins\DvsnDemoshopFoundation
  * @copyright (c) 2024 digitvision
  */
-
 namespace Dvsn\DemoshopFoundation;
 
 use Doctrine\DBAL\Connection;
+use Shopware\Core\Content\Media\File\FileSaver;
 use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\ActivateContext;
+use Shopware\Core\Framework\Plugin\Context\DeactivateContext;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class DvsnDemoshopFoundation extends Plugin
@@ -26,54 +28,180 @@ class DvsnDemoshopFoundation extends Plugin
         parent::build($container);
     }
 
-    public function activate(ActivateContext $activateContext): void
-    {
-    }
-
     public function install(InstallContext $installContext): void
     {
         $installer = new Setup\Install(
-            $installContext,
-            $this->container->get(Connection::class),
-            $this->container
-        );
-        $installer->install();
-
-        $installer = new Setup\Update(
-            $installContext,
             $this->container->get(Connection::class),
             $this->container->get('custom_field_set.repository'),
-            $this->container->get('custom_field.repository')
+            $this->container->get('number_range.repository'),
+            $this->container->get('document_type.repository'),
+            $this->container->get('document_base_config.repository'),
+            $this->container->get('media.repository'),
+            $this->container->get('mail_template.repository'),
+            $this->container->get('flow.repository'),
+            $this->container->get('promotion.repository'),
+            $this->container->get('import_export_profile.repository'),
+            $this->container->get(FileSaver::class),
+            $this->container->get(SystemConfigService::class),
+            $this->container->get('category.repository'),
+            $this->container->get('sales_channel.repository'),
+            $this->container->get('snippet_set.repository'),
+            $this->container->get('language.repository'),
+            $this->container->get('user.repository'),
+            $this->container->get('customer.repository'),
+            $this->container->get('customer_group.repository'),
+            $this->container->get('salutation.repository'),
+            $this->container->get('country.repository'),
+            $this->getPath(),
+            $this->getName()
         );
-        $installer->install();
-    }
+        $installer->install($installContext->getContext());
 
-    public function postInstall(InstallContext $installContext): void
-    {
+        $updater = new Setup\Update(
+            $this->container->get(Connection::class),
+            $this->container->get('custom_field_set.repository'),
+            $this->container->get('number_range.repository'),
+            $this->container->get('document_type.repository'),
+            $this->container->get('document_base_config.repository'),
+            $this->container->get('media.repository'),
+            $this->container->get('mail_template.repository'),
+            $this->container->get('flow.repository'),
+            $this->container->get('promotion.repository'),
+            $this->container->get('import_export_profile.repository'),
+            $this->container->get(FileSaver::class),
+            $this->container->get(SystemConfigService::class),
+            $this->container->get('category.repository'),
+            $this->container->get('sales_channel.repository'),
+            $this->container->get('snippet_set.repository'),
+            $this->container->get('language.repository'),
+            $this->container->get('user.repository'),
+            $this->container->get('customer.repository'),
+            $this->container->get('customer_group.repository'),
+            $this->container->get('salutation.repository'),
+            $this->container->get('country.repository'),
+            $this->getPath(),
+            $this->getName()
+        );
+        $updater->update(Setup\Update::INSTALLATION, $installContext->getContext());
     }
 
     public function update(UpdateContext $updateContext): void
     {
-        $installer = new Setup\Update(
-            $updateContext,
+        $updater = new Setup\Update(
             $this->container->get(Connection::class),
             $this->container->get('custom_field_set.repository'),
-            $this->container->get('custom_field.repository')
+            $this->container->get('number_range.repository'),
+            $this->container->get('document_type.repository'),
+            $this->container->get('document_base_config.repository'),
+            $this->container->get('media.repository'),
+            $this->container->get('mail_template.repository'),
+            $this->container->get('flow.repository'),
+            $this->container->get('promotion.repository'),
+            $this->container->get('import_export_profile.repository'),
+            $this->container->get(FileSaver::class),
+            $this->container->get(SystemConfigService::class),
+            $this->container->get('category.repository'),
+            $this->container->get('sales_channel.repository'),
+            $this->container->get('snippet_set.repository'),
+            $this->container->get('language.repository'),
+            $this->container->get('user.repository'),
+            $this->container->get('customer.repository'),
+            $this->container->get('customer_group.repository'),
+            $this->container->get('salutation.repository'),
+            $this->container->get('country.repository'),
+            $this->getPath(),
+            $this->getName()
         );
-        $installer->update($updateContext->getCurrentPluginVersion());
+        $updater->update($updateContext->getCurrentPluginVersion(), $updateContext->getContext());
     }
 
-    public function postUpdate(UpdateContext $updateContext): void
+    public function activate(ActivateContext $activateContext): void
     {
+        $activator = new Setup\Activate(
+            $this->container->get(Connection::class),
+            $this->container->get('custom_field_set.repository'),
+            $this->container->get('number_range.repository'),
+            $this->container->get('document_type.repository'),
+            $this->container->get('document_base_config.repository'),
+            $this->container->get('media.repository'),
+            $this->container->get('mail_template.repository'),
+            $this->container->get('flow.repository'),
+            $this->container->get('promotion.repository'),
+            $this->container->get('import_export_profile.repository'),
+            $this->container->get(FileSaver::class),
+            $this->container->get(SystemConfigService::class),
+            $this->container->get('category.repository'),
+            $this->container->get('sales_channel.repository'),
+            $this->container->get('snippet_set.repository'),
+            $this->container->get('language.repository'),
+            $this->container->get('user.repository'),
+            $this->container->get('customer.repository'),
+            $this->container->get('customer_group.repository'),
+            $this->container->get('salutation.repository'),
+            $this->container->get('country.repository'),
+            $this->getPath(),
+            $this->getName()
+        );
+        $activator->activate($activateContext->getContext());
+    }
+
+    public function deactivate(DeactivateContext $deactivateContext): void
+    {
+        $deactivator = new Setup\Deactivate(
+            $this->container->get(Connection::class),
+            $this->container->get('custom_field_set.repository'),
+            $this->container->get('number_range.repository'),
+            $this->container->get('document_type.repository'),
+            $this->container->get('document_base_config.repository'),
+            $this->container->get('media.repository'),
+            $this->container->get('mail_template.repository'),
+            $this->container->get('flow.repository'),
+            $this->container->get('promotion.repository'),
+            $this->container->get('import_export_profile.repository'),
+            $this->container->get(FileSaver::class),
+            $this->container->get(SystemConfigService::class),
+            $this->container->get('category.repository'),
+            $this->container->get('sales_channel.repository'),
+            $this->container->get('snippet_set.repository'),
+            $this->container->get('language.repository'),
+            $this->container->get('user.repository'),
+            $this->container->get('customer.repository'),
+            $this->container->get('customer_group.repository'),
+            $this->container->get('salutation.repository'),
+            $this->container->get('country.repository'),
+            $this->getPath(),
+            $this->getName()
+        );
+        $deactivator->deactivate($deactivateContext->getContext());
     }
 
     public function uninstall(UninstallContext $uninstallContext): void
     {
-        $installer = new Setup\Uninstall(
-            $uninstallContext,
+        $uninstaller = new Setup\Uninstall(
             $this->container->get(Connection::class),
-            $this->container->get('custom_field_set.repository')
+            $this->container->get('custom_field_set.repository'),
+            $this->container->get('number_range.repository'),
+            $this->container->get('document_type.repository'),
+            $this->container->get('document_base_config.repository'),
+            $this->container->get('media.repository'),
+            $this->container->get('mail_template.repository'),
+            $this->container->get('flow.repository'),
+            $this->container->get('promotion.repository'),
+            $this->container->get('import_export_profile.repository'),
+            $this->container->get(FileSaver::class),
+            $this->container->get(SystemConfigService::class),
+            $this->container->get('category.repository'),
+            $this->container->get('sales_channel.repository'),
+            $this->container->get('snippet_set.repository'),
+            $this->container->get('language.repository'),
+            $this->container->get('user.repository'),
+            $this->container->get('customer.repository'),
+            $this->container->get('customer_group.repository'),
+            $this->container->get('salutation.repository'),
+            $this->container->get('country.repository'),
+            $this->getPath(),
+            $this->getName()
         );
-        $installer->uninstall();
+        $uninstaller->uninstall($uninstallContext);
     }
 }

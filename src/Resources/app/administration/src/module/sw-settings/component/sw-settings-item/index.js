@@ -6,13 +6,9 @@
  * @copyright (c) 2024 digitvision
  */
 
-import template from './sw-settings-item.html.twig';
-
 const { Component } = Shopware;
 
 Component.override('sw-settings-item', {
-    template,
-
     computed: {
         classes() {
             const disabled = [

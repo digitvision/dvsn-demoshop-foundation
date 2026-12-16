@@ -1,0 +1,9 @@
+{
+  "name": "dvsn-demoshop-foundation-e2e",
+  "private": true,
+  "type": "module",
+  "description": "e2e tests of the storefront and the administration of a shop with the plugin, run by tests/run.sh e2e",
+  "dependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

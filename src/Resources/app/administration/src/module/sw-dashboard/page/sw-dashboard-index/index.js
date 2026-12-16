@@ -6,11 +6,5 @@
  * @copyright (c) 2024 digitvision
  */
 
-import template from './sw-dashboard-index.html.twig';
+// the banners about usage data and services stay hidden on the dashboard of a demo shop
 import './sw-dashboard-index.scss';
-
-const { Component } = Shopware;
-
-Component.override('sw-dashboard-index', {
-    template,
-});

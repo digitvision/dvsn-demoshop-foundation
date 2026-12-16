@@ -1,0 +1,31 @@
+# runs the rules of the store review from vendor/shopwarelabs/phpstan-shopware on the whole plugin, for the oldest and
+# the newest PHP that shopware 6.7 runs on
+includes:
+    - ../../../vendor/shopwarelabs/phpstan-shopware/rules.neon
+parameters:
+    level: 6
+    tmpDir: /tmp/phpstan-dvsn-demoshop-foundation
+    phpVersion:
+        min: 80200
+        max: 80400
+    paths:
+        - src
+        - tests
+    excludePaths:
+        - tests/E2E/node_modules (?)
+    bootstrapFiles:
+        - tests/bootstrap.php
+    ignoreErrors:
+        # the tests that write files write them under sys_get_temp_dir, which the rule asks for and cannot tell from a
+        # path it does not evaluate
+        -
+            identifier: shopware.forbidLocalDiskWrite
+            paths:
+                - tests/*
+        # the bootstrap of the integration tests and the seed of the test shop run only inside the demo image, where these
+        # files are
+        -
+            identifier: require.fileNotFound
+            paths:
+                - tests/integration-bootstrap.php
+                - tests/E2E/seed.php

@@ -115,6 +115,12 @@ if [ "$STATUS" = running ]; then
     docker exec "$NAME" mariadb -uroot -proot -N shopware -e "SELECT event_name, active FROM flow ORDER BY event_name, name" > "$RAW/flows.tsv"
     docker exec "$NAME" mariadb -uroot -proot -N shopware -e "SELECT l.label FROM order_line_item l WHERE l.type = 'product' ORDER BY l.label LIMIT 20" > "$RAW/line-items.tsv"
 fi
-docker rm -f -v "$NAME" >/dev/null 2>&1
+# KLICKEN=1 clicks through storefront and administration of the shop (klicken.mjs), KEEP=1 leaves the shop running
+if [ "$STATUS" = running ] && [ "${KLICKEN:-0}" = 1 ]; then
+    node "$HERE/klicken.mjs" "$LOCAL_URL" "$OUT/klick" > "$RAW/klicken.log" 2>&1 || echo "klicken.mjs exit $?" >> "$RAW/klicken.log"
+fi
+if [ "${KEEP:-0}" != 1 ]; then
+    docker rm -f -v "$NAME" >/dev/null 2>&1
+fi
 python3 -I "$HERE/auswerten.py" "$OUT" "$STATUS" "$DURATION"
 echo "$SERVICE: $STATUS after $DURATION s"

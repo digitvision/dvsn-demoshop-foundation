@@ -41,6 +41,8 @@ schreibgeschützt einhängen und danach abgebaut werden.
 | `gesamtprobe/alle.sh` | alle Fixtures der `compose.yml` (oder die genannten), je 3 CPUs und 3 GB, setzt nach einem Abbruch fort; `PORT_BASE` für zwei Läufe nebeneinander |
 | `gesamtprobe/auswerten.py` | verdichtet die Rohdaten eines Laufs (Start, Seiten, Texte, Zeilen je Tabelle, Abläufe, Positionen, Routen) |
 | `gesamtprobe/vergleichen.py` | zwei Läufe Dienst für Dienst als Markdown-Bericht; `ONLY_BOTH=1` nur Dienste beider Läufe |
+| `gesamtprobe/klicken.mjs` | klickt einen Shop durch (Chrome for Testing ohne Fenster): Startseiten, Impressum über die Fußzeile, Links der Startseite, Warenkorb, Registrierung, Testkunde, Kasse mit Demo-Hinweis, Bestellung; Admin-Anmeldung, Erweiterungen, Einstellungen, Seiten des Plugins, erste Bestellung. Bild je Schritt, Fehler je Schritt in `result.json`; mit `KLICKEN=1` ruft `lauf.sh` es vor dem Abbau auf, `KEEP=1` lässt den Shop stehen |
+| `gesamtprobe/blatt.mjs` | `node blatt.mjs <Ordner eines Klicklaufs>`: alle Bilder eines Klicklaufs auf einem Blatt, Schritte mit Fund rot |
 
 **Gesamtprobe vor einem Release:** die veröffentlichte Version (`git archive <Tag>`) und der neue Stand je in einen
 Ordner, beide mit `alle.sh` bauen, am selben Tag, dann `vergleichen.py`. Jede Abweichung braucht eine Ursache. Bei

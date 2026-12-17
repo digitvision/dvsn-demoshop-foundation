@@ -45,3 +45,8 @@
 - the start page elements are written only by seed scripts
 - media uploads by URL check the address again, which the development environment of the demo shops stops
 - notices to all users of the administration are refused
+
+# 3.0.2
+
+- the security plugin of shopware stays as it is: its card offers neither configuration nor menu, its tile is greyed
+  out, its pages stay empty, and its fixes can be switched neither on the page nor through the admin API

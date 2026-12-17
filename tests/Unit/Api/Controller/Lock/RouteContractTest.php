@@ -55,6 +55,14 @@ class RouteContractTest extends TestCase
         UserRecoveryController::class,
     ];
 
+    /**
+     * routes of other plugins, which this test cannot read: name and path as the plugin names them
+     */
+    private const OTHER_PLUGINS = [
+        'swag_security_api_config_saveconfig' => '/api/_action/swag-security/save-config',
+        'swag_security_api_security_clearcontainercache' => '/api/_action/swag-security/clear-container-cache',
+    ];
+
     private const HANDING_ON = [
         AdministratorController::class,
         SettingController::class,
@@ -65,6 +73,13 @@ class RouteContractTest extends TestCase
         $shopware = $this->routes(self::SHOPWARE);
 
         foreach ($this->routes([RefusalController::class, ...self::HANDING_ON]) as $name => $route) {
+            if (isset(self::OTHER_PLUGINS[$name])) {
+                static::assertSame(self::OTHER_PLUGINS[$name], $route['path'], $name);
+                static::assertSame([], $route['methods'], $name);
+
+                continue;
+            }
+
             static::assertArrayHasKey($name, $shopware, $name);
             static::assertSame($shopware[$name]['path'], $route['path'], $name);
             static::assertSame($shopware[$name]['methods'], $route['methods'], $name);

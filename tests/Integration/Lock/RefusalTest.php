@@ -39,7 +39,7 @@ class RefusalTest extends AdminApiTestCase
             ++$refused;
         }
 
-        static::assertSame(26, $refused);
+        static::assertSame(28, $refused);
     }
 
     public function testReadingStaysOpen(): void

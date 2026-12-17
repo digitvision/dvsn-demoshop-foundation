@@ -100,3 +100,18 @@
 - Die Nachträge aus der Angriffsprobe (Startseite, Medien-URL, Benachrichtigungen) als 3.0.1; 3.0.0 bleibt auf
   `91a2e3d`, Packagist kennt sie, kein Shop nutzt sie.
 
+## 17.12.2026 14:20: Demoshops mit 3.0.1 neu aufgebaut
+
+- Packagist liefert 3.0.1 (`e1cc395`). Neuaufbau mit `rebuild.sh` auf dem Server, 13:42 bis 14:18, kein zweiter Versuch.
+- In allen 59 Shops Foundation 3.0.1 (`plugin:list` je Container); Überwachung (`demoshop-check`) 354 Prüfungen,
+  `failed: 0`; Admin-Anmeldung im Browser 59 von 59 OK.
+
+## 17.12.2026 14:50: Sicherheits-Plugin gesperrt (3.0.2)
+
+- Im Live-Shop zeigte die Karte des Sicherheits-Plugins "Konfigurieren" und ein Menü. Seine Seite schaltet
+  Sicherheits-Fixes ab (D23). Gesperrt in Oberfläche und API; im Staging-Prüfshop (Plugin aktiv) nachgeprüft: Karte ohne
+  Konfigurieren und Menü, Kachel grau, Seite und Konfiguration leer, `save-config` und `clear-container-cache` 403, die
+  Konfiguration des Staging-Plugins weiter mit allen Feldern.
+- Prüf-Shop von `tests/run.sh` installiert das Sicherheits-Plugin wie live. Tests: Unit 113, PHPStan 0, Integration 77,
+  E2E 17 (neu: Karte des Sicherheits-Plugins ohne Konfigurieren und Menü, Kachel grau, Seite und Konfiguration leer).
+

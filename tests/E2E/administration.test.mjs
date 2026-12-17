@@ -32,6 +32,8 @@ const CLOSED_PAGES = [
     ['#/sw/settings/usage/data/index', '.sw-settings-usage-data'],
     ['#/sw/settings/shopware/updates/wizard', '.sw-settings-shopware-updates-wizard'],
     ['#/sw/settings/webhook/index', '.sw-settings-webhook-list'],
+    ['#/sw/settings/security/index', '.sw-settings-security'],
+    ['#/sw/extension/config/SwagPlatformSecurity', '.sw-extension-config'],
 ];
 
 before(async () => {
@@ -97,7 +99,7 @@ test('10 extensions can be neither uploaded nor removed', async () => {
     // a card offers a menu only when there is something left to do; none of them may offer to switch off or remove
     const cards = page.locator('.sw-extension-card-base');
     for (let index = 0; index < await cards.count(); index++) {
-        const button = cards.nth(index).locator('.sw-context-button, .sw-extension-card-base__context-menu button');
+        const button = cards.nth(index).locator('.sw-context-button:visible, .sw-extension-card-base__context-menu button:visible');
         if (await button.count() === 0) {
             continue;
         }
@@ -135,7 +137,19 @@ test('12 the extension page shows the extensions without an error', async () => 
     assert.equal(await page.locator('.sw-alert--error:visible, .mt-banner--critical:visible, .sw-notification-center__notification--error:visible').count(), 0);
     assert.equal(await page.locator('.sw-extension-card-base', { hasText: 'Demoshop Foundation' }).count(), 1);
     assert.equal(await page.locator('.sw-extension-card-base__open-extension:visible').count(), 0, 'no card offers to install');
+
+    // the security plugin of shopware stays as it is: no configuration, no menu
+    const security = page.locator('.sw-extension-card-base', { hasText: 'Sicherheits-Plugin' });
+    assert.equal(await security.count(), 1);
+    assert.equal(await security.locator('.sw-extension-card-base__main-action a:visible, .sw-extension-card-base__context-menu:visible').count(), 0);
     await picture(page, '12-extensions-without-error');
+});
+
+test('12a the tile of the security plugin is greyed out', async () => {
+    await open('#/sw/settings/index/plugins');
+
+    assert.match(await page.locator('#sw-settings-security').getAttribute('class'), /is--disabled/);
+    await picture(page, '12a-security-tile');
 });
 
 test('13 a setting of the shop is saved', async () => {

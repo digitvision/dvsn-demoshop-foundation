@@ -207,3 +207,13 @@ Produktbeschreibungen und Textbausteinen (Shopware bereinigt). Geschlossen:
 **Bleibt bewusst:** Wartungsmodus, Verkaufskanal aus, Domains ändern schalten die Storefront für alle ab, bis jemand es
 zurückschaltet oder der Neuaufbau läuft; der Verkaufskanal bleibt bedienbar wie in einem echten Shop. Fehlerseiten
 zeigen im Entwicklungsmodus Stack-Traces mit Serverpfaden (keine Geheimnisse); gewollt, damit Fehler sichtbar sind.
+
+## D23 - Sicherheits-Plugin von Shopware bleibt, wie es ist
+
+Das Sicherheits-Plugin (`SwagPlatformSecurity`) ist in den Live-Shops aktiv und soll nicht bearbeitet werden. Seine Seite
+schaltet einzelne Sicherheits-Fixes über `POST /api/_action/swag-security/save-config` direkt in seiner Tabelle
+`swag_security_config`: ein Besucher hätte Fixes ausschalten und den Shop gegen bekannte Lücken öffnen können. Gesperrt:
+die zwei schreibenden Routen (unter ihren Routennamen, eine Route anderen Namens auf demselben Pfad käme nach der des
+Plugins), Einstellungen mit `SwagPlatformSecurity.`, im Admin Karte (Klasse `dvsn-demoshop-foundation-locked`, SCSS),
+Kachel und beide Seiten. Lesen (verfügbare Fixes, Update-Stand) bleibt. Der Prüf-Shop von `tests/run.sh` installiert
+das Plugin wie live.

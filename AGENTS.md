@@ -72,7 +72,8 @@ sperrt die Foundation darum serverseitig, in drei Schichten mit Shopwares eigene
 3. *Ersetzte Routen* (`Resources/config/routes_overwrite.php`, gleicher Name, Pfad und dieselben Methoden wie im Kern):
    `RefusalController` lehnt 26 Routen ab (Shopware-Konto und Ersteinrichtung, Installer und Plugin-Schalter des Updates,
    Feature-Flags, App-Geheimnis und Shop-ID, Shopware-Dienste, Nutzungsdaten, Integration anlegen und ändern,
-   Benachrichtigungen an alle Admin-Nutzer, MCP, Kennwort der Wiederherstellung). `SettingController` und `AdministratorController` prüfen und reichen dann an Shopwares
+   Benachrichtigungen an alle Admin-Nutzer, MCP, Kennwort der Wiederherstellung) und die zwei schreibenden Routen des
+   Sicherheits-Plugins von Shopware (Fixes schalten, Container-Cache leeren; Routennamen des Plugins). `SettingController` und `AdministratorController` prüfen und reichen dann an Shopwares
    Controller weiter: Einstellungen mit den Anfängen aus `Defaults/LockedSettings` werden nicht gespeichert, am
    Benutzer `admin` (`Defaults/DemoAdministrator`) ändern sich nur Name, Titel, Sprache, Bild und Zeitzone, und die zwei
    Routen, die im Systemkontext schreiben (eigenes Profil, Rollen), nehmen keine verschachtelten Daten an.
@@ -255,6 +256,10 @@ Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es ins
 - **"Installieren" an einer nicht installierten Erweiterung** (im Abbild das Sicherheits-Plugin) zeigt Shopware auch bei
   abgeschalteter Verwaltung, ein Klick brächte "Runtime extension management is disabled". Die Foundation blendet den
   Link über SCSS aus (`.sw-extension-card-base__open-extension`, in 6.7.17 nur an diesem Link).
+- **Routen anderer Plugins** (Sicherheits-Plugin) ersetzt die Foundation über deren Routennamen, die Symfony aus
+  Klasse und Methode bildet (`swag_security_api_config_saveconfig`); `RouteContractTest` kann sie nicht lesen und
+  prüft nur Pfad und Methoden gegen die eigene Liste. Ist das Plugin nicht installiert, antwortet die Foundation dort
+  mit 403.
 - **Die Seite "Webhooks"** gibt es erst ab Shopware 6.7.17 (`sw-settings-webhook-list`, Route
   `sw.settings.webhook.index`); in älteren Versionen bleibt die Überschreibung ohne Wirkung.
 
@@ -311,6 +316,9 @@ Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es ins
 - **Erweiterungen**: kein Hochladen, keine Reiter Themes, Empfehlungen und Konto; an keiner Erweiterung Installieren,
   Deaktivieren, Entfernen, Deinstallieren oder Aktualisieren; die Store-Seite aktiviert nichts; oben Shopwares gelber Hinweis
   "Erweiterungsverwaltung eingeschränkt".
+- **Sicherheits-Plugin von Shopware**: an seiner Karte weder "Konfigurieren" noch Menü, Kachel "Security Plugin" grau,
+  seine Seite und seine Konfiguration leer, auch über die Adresse (`locked-extensions.js` nennt die gesperrten
+  Erweiterungen).
 - **Benutzer `admin`**: Name, Titel, Sprache, Bild und Zeitzone lassen sich ändern; Benutzername, Kennwort, E-Mail, aktiv
   und Administrator nicht, löschen auch nicht. Andere Benutzer und Rollen bleiben frei.
 - **Einstellungen**: jede Einstellungsseite und jede Plugin-Konfiguration speichert, außer Mailversand, Shopware-Konto,

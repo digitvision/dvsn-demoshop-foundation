@@ -46,11 +46,13 @@ shop_start() {
         [ "$(docker inspect -f '{{.State.Running}}' "$NAME")" = true ] || { docker logs "$NAME" | tail -30; exit 1; }
         sleep 2
     done
-    # one flow is off before the installation, the installation leaves it off (InstallTest)
+    # one flow is off before the installation, the installation leaves it off (InstallTest); the security plugin of
+    # shopware is active in the live demo shops, so the locks of its pages and routes are tested against it
     docker exec "$NAME" mariadb -uroot -proot shopware -e "UPDATE flow SET active = 0 ORDER BY name LIMIT 1"
     docker exec "$NAME" sh -c 'cd /var/www/html \
         && php bin/console plugin:refresh -q \
         && php bin/console plugin:install --activate DvsnDemoshopFoundation \
+        && php bin/console plugin:install --activate SwagPlatformSecurity \
         && php bin/console cache:clear -q'
     in_shop "php -derror_reporting=E_ALL $INSIDE/tests/E2E/seed.php"
     # the plugin writes https into the domains it adds; the shop in the container answers on http

@@ -28,6 +28,7 @@ class SettingGuardServiceTest extends TestCase
         yield 'first run wizard' => ['core.frw.completedAt'];
         yield 'services' => ['core.services.disabled'];
         yield 'shop ID of the apps' => ['core.app.shopIdV2'];
+        yield 'security plugin' => ['SwagPlatformSecurity.config.allowUnencryptedWebhookTraffic'];
         yield 'other case' => ['CORE.MAILERSETTINGS.DISABLEDELIVERY'];
         yield 'accent, the same key for the database' => ['core.mäilerSettings.disableDelivery'];
         yield 'long s, the same key for the database' => ['core.mailerſettings.host'];

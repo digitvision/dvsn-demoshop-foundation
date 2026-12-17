@@ -9,3 +9,8 @@
 .sw-extension-card-base__open-extension {
     display: none;
 }
+
+.dvsn-demoshop-foundation-locked .sw-extension-card-base__main-action,
+.dvsn-demoshop-foundation-locked .sw-extension-card-base__context-menu {
+    display: none;
+}

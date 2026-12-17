@@ -20,6 +20,7 @@ Component.override('sw-settings-item', {
                 'sw.settings.shopware.updates.wizard',
                 'sw.settings.services.index',
                 'sw.settings.webhook.index',
+                'sw.settings.security.index',
             ];
 
             if (disabled.includes(this.to.name)) {

@@ -38,4 +38,7 @@
   and shop ID of the apps
 - the login "admin" keeps its login name, password, email address and access, also through imports
 - the administration offers no install link on extensions and closes the webhooks page
+- the start page elements are written only by seed scripts
+- media uploads by URL check the address again, which the development environment of the demo shops stops
+- notices to all users of the administration are refused
 - tests/run.sh shop builds only the throwaway shop

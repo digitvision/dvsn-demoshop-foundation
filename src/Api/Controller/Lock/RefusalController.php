@@ -19,7 +19,8 @@ use Symfony\Component\Routing\Attribute\Route;
 /**
  * takes the place of shopware's routes that a demo shop does without, under their names, paths and methods: shopware
  * account and first run wizard, the installer and the plugin switch of the shopware update, feature flags, secret and
- * shop ID of the apps, shopware services, usage data, integrations, MCP and the password of the account recovery
+ * shop ID of the apps, shopware services, usage data, integrations, notices to all users of the administration, MCP and
+ * the password of the account recovery
  */
 #[Route(defaults: [PlatformRequest::ATTRIBUTE_ROUTE_SCOPE => [ApiRouteScope::ID]])]
 class RefusalController
@@ -47,6 +48,7 @@ class RefusalController
     #[Route(path: '/api/consents/revoke', name: 'api.consents.revoke', methods: [Request::METHOD_POST])]
     #[Route(path: '/api/integration', name: 'api.integration.create', methods: [Request::METHOD_POST])]
     #[Route(path: '/api/integration/{integrationId}', name: 'api.integration.update', methods: [Request::METHOD_PATCH])]
+    #[Route(path: '/api/notification', name: 'api.notification', methods: [Request::METHOD_POST])]
     #[Route(path: '/api/_mcp', name: 'api.mcp.endpoint', methods: [Request::METHOD_GET, Request::METHOD_POST, Request::METHOD_DELETE, Request::METHOD_OPTIONS])]
     #[Route(path: '/api/_action/user/user-recovery/password', name: 'api.action.user.user-recovery.password', methods: [Request::METHOD_PATCH])]
     public function refuse(): Response

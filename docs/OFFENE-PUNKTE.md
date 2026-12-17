@@ -15,9 +15,12 @@ Alles, was noch zu tun ist, an einer Stelle; Erledigtes wird gestrichen, mit Dat
 
 - DvsnPerformance: nicht geklickt; die Fixture stoppt den Shop im Prüf-Container nach ihrer Bildprüfung über die
   öffentliche Adresse. Prüfung von Hand im Live-Shop.
-- DvsnStaging: im Prüf-Container schlug der Bau der Staging-Kopie nach 7 Sekunden fehl, der Link zur Kopie antwortet mit
-  404. Der Container hatte 2 GB statt der 7 GB des Live-Shops und keinen Ausgangs-Container; die Ursache ist nicht
-  untersucht.
+- ~~DvsnStaging: im Prüf-Container schlug der Bau der Staging-Kopie fehl, der Link zur Kopie antwortete mit 404~~
+  (17.12.2026: Ursache ist der Prüf-Container, nicht die Foundation. Die Vorprüfung des Plugins ruft die Kopie über
+  `APP_URL` ab, und die Umgebung "Beispiel" speichert die Adresse ihres Baus; beide zeigen im Prüf-Container auf den
+  Live-Server. Mit `APP_URL` auf der lokalen Adresse und der Umgebung auf die lokale Adresse umgestellt (abbauen,
+  Adresse ändern, bauen, alles im Admin als `admin`) baut die Kopie mit 3.0.0 in 56 s, alle 10 Abschlussprüfungen
+  bestanden, `/beispiel/` antwortet.)
 - DvsnEvent: einmal vollständig geklickt (ohne Bestellung, der Shop führt nur Tickets mit Termin- und Platzwahl); der
   Lauf mit dem nachgebesserten Klickweg wurde abgebrochen.
 - ~~Klickprobe 2.0.0 mit allen 59 Fixtures~~ (17.12.2026, siehe `WORKLOG.md`)

@@ -10,6 +10,9 @@
 namespace Dvsn\DemoshopFoundation\Core\Content\HomeElement\Aggregate\HomeElementTranslation;
 
 use Dvsn\DemoshopFoundation\Core\Content\HomeElement\HomeElementDefinition;
+use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityProtection\EntityProtectionCollection;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityProtection\WriteProtection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityTranslationDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Required;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\JsonField;
@@ -37,6 +40,14 @@ class HomeElementTranslationDefinition extends EntityTranslationDefinition
     public function getParentDefinitionClass(): string
     {
         return HomeElementDefinition::class;
+    }
+
+    /**
+     * the texts of the start page, written like the elements only by the seed scripts
+     */
+    protected function defineProtections(): EntityProtectionCollection
+    {
+        return new EntityProtectionCollection([new WriteProtection(Context::SYSTEM_SCOPE)]);
     }
 
     protected function defineFields(): FieldCollection

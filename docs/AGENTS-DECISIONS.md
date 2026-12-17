@@ -189,3 +189,21 @@ Foundation darum aus: "Installieren" an Erweiterungen (Shopware zeigt es auch be
 Seite "Webhooks" (Kachel ausgegraut, Seite leer wie Integrationen). Shopwares eigener Hinweis "Erweiterungsverwaltung
 eingeschränkt" bleibt stehen. Was ein Besucher teilweise darf, bleibt offen: am eigenen Profil scheitert nur das Ändern
 von Benutzername, E-Mail und Kennwort.
+
+## D22 - Funde der Angriffsprobe im Bundle-Demoshop
+
+Ein Bundle-Demoshop mit 3.0.0 (`gesamtprobe/lauf.sh`, Entwicklungsmodus wie live) wurde mit dem Demo-Zugang
+angegriffen. Dicht waren: Code über Medien (`.php`, `.phtml`, `.phar`, `.htaccess`, `.user.ini`, HTML, JS; SVG mit
+aktivem Inhalt; eine `.jpg` mit PHP-Inhalt wird nur ausgeliefert, nicht ausgeführt), Twig-Ausbrüche in E-Mail- und
+SEO-Vorlagen (PHP-Funktionen in `map`/`filter`/`sort`/`reduce`, `source`, `include`, `_self`), Skripte in
+Produktbeschreibungen und Textbausteinen (Shopware bereinigt). Geschlossen:
+- *Startseiten-Elemente:* über die Datenroute ließ sich `<script>` auf die Startseite setzen. Schreibschutz in den
+  eigenen Definitionen (`defineProtections()`), nicht als Erweiterung; alle Fixtures schreiben über `BaseService`.
+- *Medien per URL:* Shopwares Entwicklungsmodus setzt `shopware.media.enable_url_validation: false`, der Server holte
+  `http://127.0.0.1:8000/admin`. Der Entwicklungsmodus bleibt (kein Cache, Fehlermeldungen sichtbar);
+  `MediaUrlValidationPass` setzt nur diesen Parameter zurück, wie D16 im Compiler-Pass.
+- *Benachrichtigungen:* `POST /api/notification` schickte allen Admin-Nutzern eine Meldung mit Link; abgelehnt wie die
+  übrigen Routen. Die frühere Datenroute gleichen Pfads antwortet zuerst und lehnt selbst ab.
+**Bleibt bewusst:** Wartungsmodus, Verkaufskanal aus, Domains ändern schalten die Storefront für alle ab, bis jemand es
+zurückschaltet oder der Neuaufbau läuft; der Verkaufskanal bleibt bedienbar wie in einem echten Shop. Fehlerseiten
+zeigen im Entwicklungsmodus Stack-Traces mit Serverpfaden (keine Geheimnisse); gewollt, damit Fehler sichtbar sind.

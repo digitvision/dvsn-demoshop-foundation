@@ -29,7 +29,9 @@ class RefusalTest extends AdminApiTestCase
             $method = $route->getMethods()[0] ?? 'GET';
             $response = $this->api($method, $path, $method === 'GET' ? null : []);
 
-            if ($path === '/api/_mcp') {
+            // the MCP server answers in JSON-RPC; POST /api/notification reaches the data route of the same path first,
+            // which shopware refuses itself
+            if (\in_array($path, ['/api/_mcp', '/api/notification'], true)) {
                 static::assertSame(403, $response->getStatusCode(), $name);
             } else {
                 $this->assertLocked($response, LockedException::ROUTE, $name);
@@ -37,7 +39,7 @@ class RefusalTest extends AdminApiTestCase
             ++$refused;
         }
 
-        static::assertSame(25, $refused);
+        static::assertSame(26, $refused);
     }
 
     public function testReadingStaysOpen(): void

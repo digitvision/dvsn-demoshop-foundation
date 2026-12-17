@@ -10,7 +10,10 @@
 namespace Dvsn\DemoshopFoundation\Core\Content\HomeElement;
 
 use Dvsn\DemoshopFoundation\Core\Content\HomeElement\Aggregate\HomeElementTranslation\HomeElementTranslationDefinition;
+use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityProtection\EntityProtectionCollection;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityProtection\WriteProtection;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\CreatedAtField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Required;
@@ -40,6 +43,15 @@ class HomeElementDefinition extends EntityDefinition
     public function getEntityClass(): string
     {
         return HomeElementEntity::class;
+    }
+
+    /**
+     * only the seed scripts write the start page (through BaseService, in the system context): its HTML reaches every
+     * visitor unfiltered, so the admin API writes it on no way
+     */
+    protected function defineProtections(): EntityProtectionCollection
+    {
+        return new EntityProtectionCollection([new WriteProtection(Context::SYSTEM_SCOPE)]);
     }
 
     protected function defineFields(): FieldCollection

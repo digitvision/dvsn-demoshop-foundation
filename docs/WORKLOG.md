@@ -73,3 +73,25 @@
 - Entschieden und umgesetzt: "Installieren" an Erweiterungen ausgeblendet (SCSS), Kachel "Webhooks" ausgegraut und Seite
   leer (D21). Admin-Paket neu gebaut (`admin-bauen.sh`), E2E 16 von 16 im frischen Shop.
 
+## 17.12.2026 15:30: Angriffsprobe im Bundle-Demoshop
+
+- Bundle-Demoshop mit 3.0.0 gebaut (`lauf.sh dvsnbundle … ansicht 8990`, `KEEP=1`) und mit dem Demo-Zugang angegriffen;
+  alle bekannten Angriffe wieder zu. Neu gefunden und geschlossen: Skript auf der Startseite über die Datenroute der
+  Startseiten-Elemente, Abruf interner Adressen über den Medien-Upload per URL (Entwicklungsmodus), Benachrichtigung
+  mit Link an alle Admin-Nutzer (D22). Bleibt bewusst: Storefront über Wartungsmodus und Verkaufskanal abschaltbar,
+  Stack-Traces auf Fehlerseiten.
+- Im Bundle-Shop nachgeprüft (Cache geleert, eingehängter Stand): Startseiten-Element 403, Medien-URL auf
+  `127.0.0.1`, `172.17.0.1` und `169.254.169.254` mit `CONTENT__MEDIA_ILLEGAL_URL`, Benachrichtigung 403.
+- Tests: Unit 112, PHPStan 0, Integration 77.
+
+## 17.12.2026 15:50: Staging mit 3.0.0
+
+- Staging-Demoshop mit 3.0.0 gebaut (`lauf.sh dvsnstaging … staging3 8991`, 6 GB, 2 CPUs, `KEEP=1`). Der Bau der Kopie
+  "Beispiel" scheiterte wie mit 2.0.0 in der Vorprüfung: Prüfdatei der Kopie über die Live-Adresse abgerufen, 404 vom
+  Live-Server. Mit `APP_URL` auf der lokalen Adresse kam der Bau über die Konsole bis zum Theme der Kopie und scheiterte
+  dort am Dienst der Kopie (`token_invalid`, gespeicherte Live-Adresse der Umgebung).
+- Im Admin als `admin`: Umgebung "Beispiel" abgebaut (Lauffenster, 4 s), Adresse auf
+  `http://foundation-fx-staging3-dvsnstaging.localhost:8991/beispiel` geändert, gebaut: fertig in 56 s, Vorprüfung 16,
+  Abschlussprüfung 10 von 10. Kopie mit Foundation 3.0.0 und DvsnStaging 3.0.4, Mailversand aus, `/beispiel/`,
+  `/beispiel/en`, `/beispiel/admin` mit 200.
+

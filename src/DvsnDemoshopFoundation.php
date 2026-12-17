@@ -11,6 +11,7 @@ namespace Dvsn\DemoshopFoundation;
 
 use Doctrine\DBAL\Connection;
 use Dvsn\DemoshopFoundation\DependencyInjection\Compiler\ExtensionManagementPass;
+use Dvsn\DemoshopFoundation\DependencyInjection\Compiler\MediaUrlValidationPass;
 use Shopware\Core\Content\Media\File\FileSaver;
 use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\ActivateContext;
@@ -27,6 +28,7 @@ class DvsnDemoshopFoundation extends Plugin
     {
         $container->setParameter('dvsn.demoshop_foundation.path', $this->getPath());
         $container->addCompilerPass(new ExtensionManagementPass());
+        $container->addCompilerPass(new MediaUrlValidationPass());
         parent::build($container);
     }
 

@@ -70,13 +70,17 @@ sperrt die Foundation darum serverseitig, in drei Schichten mit Shopwares eigene
    Ausnahme `integration`: auch der Benutzerkontext schreibt sie, weil Seed-Skripte sie mit `AdminApiSource` anlegen; so
    entsteht eine Integration ohne Rechte (Administrator-Schalter nur im Systemkontext, `integration_role` gesperrt).
 3. *Ersetzte Routen* (`Resources/config/routes_overwrite.php`, gleicher Name, Pfad und dieselben Methoden wie im Kern):
-   `RefusalController` lehnt 25 Routen ab (Shopware-Konto und Ersteinrichtung, Installer und Plugin-Schalter des Updates,
-   Feature-Flags, App-Geheimnis und Shop-ID, Shopware-Dienste, Nutzungsdaten, Integration anlegen und ändern, MCP,
-   Kennwort der Wiederherstellung). `SettingController` und `AdministratorController` prüfen und reichen dann an Shopwares
+   `RefusalController` lehnt 26 Routen ab (Shopware-Konto und Ersteinrichtung, Installer und Plugin-Schalter des Updates,
+   Feature-Flags, App-Geheimnis und Shop-ID, Shopware-Dienste, Nutzungsdaten, Integration anlegen und ändern,
+   Benachrichtigungen an alle Admin-Nutzer, MCP, Kennwort der Wiederherstellung). `SettingController` und `AdministratorController` prüfen und reichen dann an Shopwares
    Controller weiter: Einstellungen mit den Anfängen aus `Defaults/LockedSettings` werden nicht gespeichert, am
    Benutzer `admin` (`Defaults/DemoAdministrator`) ändern sich nur Name, Titel, Sprache, Bild und Zeitzone, und die zwei
    Routen, die im Systemkontext schreiben (eigenes Profil, Rollen), nehmen keine verschachtelten Daten an.
-Dazu lässt `ImportRecordSubscriber` jede Importzeile scheitern, die den Benutzer `admin` erreicht. Antwort einer Sperre
+Dazu lässt `ImportRecordSubscriber` jede Importzeile scheitern, die den Benutzer `admin` erreicht; die eigenen
+Startseiten-Elemente (Definition und Übersetzung) schreibt nur der Systemkontext, weil ihr HTML ungefiltert an jeden
+Besucher geht; und `MediaUrlValidationPass` schaltet Shopwares Prüfung der Adresse beim Medien-Upload per URL wieder
+ein, die der Entwicklungsmodus der Demoshops (`APP_ENV=dev`) abschaltet: private und interne Adressen lehnt Shopware
+dann ab (`CONTENT__MEDIA_ILLEGAL_URL`). Antwort einer Sperre
 der Foundation: 403 mit einem Code `DVSN_DEMOSHOP_FOUNDATION__LOCKED_*` (`LockedException`).
 
 **Zufall.** Gezogen wird nur in `RandomSelectorService` über `mt_rand()` (Stelle, Zahl, IDs), aus Listen, die bei jedem
@@ -115,7 +119,7 @@ src/
 │   └── Aggregate/HomeElementTranslation/      Übersetzung (Definition, Entity, Collection)
 ├── Core/Framework/                            Schreibschutz: DataAbstractionLayer/AbstractWriteProtectionExtension, Plugin/, App/ (7), Script/, Webhook/
 ├── Core/System/                               Schreibschutz: Integration/ (Integration, Rolle), SystemConfig/
-├── DependencyInjection/Compiler/ExtensionManagementPass.php  ★ Erweiterungen zur Laufzeit aus
+├── DependencyInjection/Compiler/              ★ ExtensionManagementPass (Erweiterungen zur Laufzeit aus), MediaUrlValidationPass
 ├── Migration/Migration1711363393.php          beide Tabellen
 ├── Service/
 │   ├── BaseService.php                        ★ Fixture-Schnittstelle: reicht an die Dienste darunter weiter
@@ -226,6 +230,10 @@ Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es ins
 - **Ersetzte Routen gelten nur, solange Shopware dieselbe Route hat.** `routes_overwrite.php` lädt `Api/Controller/` nach
   den Routen des Kerns; eine Route gleichen Namens tritt an die Stelle der Kern-Route. Benennt Shopware eine Route um oder
   ändert den Pfad, schlägt `RouteContractTest` an (Name, Pfad, Methoden, bei den weiterreichenden Routen auch Rechte).
+- **Eine ersetzte Route rückt ans Ende der Routen.** Teilt sie Pfad und Methode mit einer früheren Route, antwortet
+  die frühere: `POST /api/notification` trifft zuerst Shopwares Datenroute `api.notification.create`, die selbst
+  ablehnt (Benachrichtigungen schreibt nur der Systemkontext); Shopwares eigene Route `api.notification` ist so nicht
+  mehr erreichbar.
 - **Schlüssel der Einstellungen vergleicht die Datenbank ohne Groß-/Kleinschreibung und Akzente** (`utf8mb4_unicode_ci`):
   `CORE.mäilerſettings.HOST` ist dort `core.mailerSettings.host`, und Shopware ersetzt beim Speichern die Zeile. Darum
   vergleicht `SettingGuardService` klein geschrieben und lehnt jedes andere Zeichen als Buchstaben, Ziffern, Punkt,

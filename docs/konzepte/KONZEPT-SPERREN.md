@@ -57,6 +57,11 @@ ersetzt.
 4. **Import.** Ein Datensatz, der den Benutzer `admin` trifft (auch verschachtelt), schlägt beim Import fehl
    (`ImportExportBeforeImportRecordEvent`, nur dieser Ablauf). Die übrigen Zeilen laufen durch.
 
+## Nachträge aus der Angriffsprobe
+
+Startseiten-Elemente nur im Systemkontext, URL-Prüfung beim Medien-Upload wieder an, `POST /api/notification`
+abgelehnt (AGENTS-DECISIONS D22).
+
 ## Bewusst offen
 
 - Shopwares eigene Schreibschutze bleiben, wie sie sind (`user`, `acl_role`).

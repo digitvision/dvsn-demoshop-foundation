@@ -19,6 +19,7 @@ use Shopware\Core\Framework\Api\Controller\UserController;
 use Shopware\Core\Framework\App\Api\AppSecretRotationController;
 use Shopware\Core\Framework\App\Api\ShopIdController;
 use Shopware\Core\Framework\Mcp\Controller\McpServerController;
+use Shopware\Core\Framework\Notification\Api\NotificationController;
 use Shopware\Core\Framework\Store\Api\FirstRunWizardController;
 use Shopware\Core\Framework\Store\Api\StoreController;
 use Shopware\Core\Framework\Update\Api\UpdateController;
@@ -43,6 +44,7 @@ class RouteContractTest extends TestCase
         AppSecretRotationController::class,
         ShopIdController::class,
         McpServerController::class,
+        NotificationController::class,
         FirstRunWizardController::class,
         StoreController::class,
         UpdateController::class,

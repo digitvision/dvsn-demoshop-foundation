@@ -37,4 +37,5 @@
 - settings pages save everything but mail transport, shopware account, updates, usage data, first run wizard, services
   and shop ID of the apps
 - the login "admin" keeps its login name, password, email address and access, also through imports
+- the administration offers no install link on extensions and closes the webhooks page
 - tests/run.sh shop builds only the throwaway shop

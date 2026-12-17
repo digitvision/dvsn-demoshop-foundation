@@ -18,7 +18,8 @@ Component.override('sw-settings-item', {
                 'sw.settings.mailer.index',
                 'sw.settings.store.index',
                 'sw.settings.shopware.updates.wizard',
-                'sw.settings.services.index'
+                'sw.settings.services.index',
+                'sw.settings.webhook.index',
             ];
 
             if (disabled.includes(this.to.name)) {

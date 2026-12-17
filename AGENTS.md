@@ -21,7 +21,7 @@ Teile der Administration.
 3. **Einrichtung beim Installieren.** Mailversand aus, zweite Sprache als Domain (Deutsch an der Wurzel, Englisch unter
    `/en`), Sprache der Administration Deutsch, Testkunde Max Mustermann.
 4. **Schutz der öffentlichen Administration.** Vorausgefüllte Anmeldung; Seiten wie Mailer, Store, Integrationen,
-   Updates, Nutzungsdaten und Ersteinrichtung sind leer; Erweiterungen lassen sich weder hochladen noch deinstallieren.
+   Webhooks, Updates, Nutzungsdaten und Ersteinrichtung sind leer; Erweiterungen lassen sich weder hochladen noch deinstallieren.
    Dieselben Sperren gelten serverseitig an der Admin-API (§2 "Sperren"), auch für Skripte, die Browser-Konsole und MCP.
 5. **Hinweise für Besucher.** Roter Hinweis "Demo-Shop" in der Kasse, vorausgefüllte Kundenanmeldung, auf der
    Registrierungsseite der Kasse öffnet sich die Anmeldung von selbst.
@@ -245,7 +245,10 @@ Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es ins
 - **Der Admin zeigt bei einer Sperre seine eigene Meldung** (etwa "Deine Profilinformationen konnten nicht gespeichert
   werden"); den Grund nennt nur die Antwort der API.
 - **"Installieren" an einer nicht installierten Erweiterung** (im Abbild das Sicherheits-Plugin) zeigt Shopware auch bei
-  abgeschalteter Verwaltung; ein Klick bringt "Runtime extension management is disabled".
+  abgeschalteter Verwaltung, ein Klick brächte "Runtime extension management is disabled". Die Foundation blendet den
+  Link über SCSS aus (`.sw-extension-card-base__open-extension`, in 6.7.17 nur an diesem Link).
+- **Die Seite "Webhooks"** gibt es erst ab Shopware 6.7.17 (`sw-settings-webhook-list`, Route
+  `sw.settings.webhook.index`); in älteren Versionen bleibt die Überschreibung ohne Wirkung.
 
 ### Fixture-Schnittstelle
 - **Signaturen sind Vertrag** - Seed-Skripte rufen die Methoden mit Positionsargumenten und lesen die Rückgaben
@@ -294,11 +297,11 @@ Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es ins
 **Admin** - kein eigenes Modul, keine Einstellungen mit Wirkung.
 - **Anmeldung**: Benutzername und Kennwort vorausgefüllt.
 - **Dashboard**: ohne die Banner für Nutzungsdaten und Dienste.
-- **Einstellungen**: die Kacheln Nutzungsdaten, Ersteinrichtung, Integrationen, Mailer, Store, Updates und Dienste sind
-  ausgegraut; die Seiten Mailer, Store, Integrationen, Nutzungsdaten, Updates und Ersteinrichtung bleiben leer, auch über
-  die Adresse.
-- **Erweiterungen**: kein Hochladen, keine Reiter Themes, Empfehlungen und Konto; an keiner Erweiterung Deaktivieren,
-  Entfernen, Deinstallieren oder Aktualisieren; die Store-Seite aktiviert nichts; oben Shopwares gelber Hinweis
+- **Einstellungen**: die Kacheln Nutzungsdaten, Ersteinrichtung, Integrationen, Mailer, Store, Updates, Dienste und
+  Webhooks sind ausgegraut; die Seiten Mailer, Store, Integrationen, Nutzungsdaten, Updates, Ersteinrichtung und Webhooks
+  bleiben leer, auch über die Adresse.
+- **Erweiterungen**: kein Hochladen, keine Reiter Themes, Empfehlungen und Konto; an keiner Erweiterung Installieren,
+  Deaktivieren, Entfernen, Deinstallieren oder Aktualisieren; die Store-Seite aktiviert nichts; oben Shopwares gelber Hinweis
   "Erweiterungsverwaltung eingeschränkt".
 - **Benutzer `admin`**: Name, Titel, Sprache, Bild und Zeitzone lassen sich ändern; Benutzername, Kennwort, E-Mail, aktiv
   und Administrator nicht, löschen auch nicht. Andere Benutzer und Rollen bleiben frei.

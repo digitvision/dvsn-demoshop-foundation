@@ -70,4 +70,6 @@
   scheitert.
 - Live gezählt: nur der Performance-Shop hat Webhooks (157, Shopware-Dienste).
 - Offen: `OFFENE-PUNKTE.md`, Abschnitt 3.
+- Entschieden und umgesetzt: "Installieren" an Erweiterungen ausgeblendet (SCSS), Kachel "Webhooks" ausgegraut und Seite
+  leer (D21). Admin-Paket neu gebaut (`admin-bauen.sh`), E2E 16 von 16 im frischen Shop.
 

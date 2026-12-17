@@ -22,6 +22,7 @@ const CLOSED_TILES = [
     'sw-settings-store',
     'sw-settings-services',
     'sw-settings-shopware-updates',
+    'sw-settings-webhook',
 ];
 
 const CLOSED_PAGES = [
@@ -30,6 +31,7 @@ const CLOSED_PAGES = [
     ['#/sw/integration/index', '.sw-integration-list'],
     ['#/sw/settings/usage/data/index', '.sw-settings-usage-data'],
     ['#/sw/settings/shopware/updates/wizard', '.sw-settings-shopware-updates-wizard'],
+    ['#/sw/settings/webhook/index', '.sw-settings-webhook-list'],
 ];
 
 before(async () => {
@@ -132,6 +134,7 @@ test('12 the extension page shows the extensions without an error', async () => 
 
     assert.equal(await page.locator('.sw-alert--error:visible, .mt-banner--critical:visible, .sw-notification-center__notification--error:visible').count(), 0);
     assert.equal(await page.locator('.sw-extension-card-base', { hasText: 'Demoshop Foundation' }).count(), 1);
+    assert.equal(await page.locator('.sw-extension-card-base__open-extension:visible').count(), 0, 'no card offers to install');
     await picture(page, '12-extensions-without-error');
 });
 

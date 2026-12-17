@@ -6,6 +6,9 @@
  * @copyright (c) 2024 digitvision
  */
 
+// a demo shop gets its extensions with the deployment: no card offers to install, switch off, remove or update one
+import './sw-extension-card-base.scss';
+
 const { Component } = Shopware;
 
 Component.override('sw-extension-card-base', {

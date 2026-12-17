@@ -181,3 +181,11 @@ Der Benutzer wird über den Namen gefunden, den Shopware im Entwicklungsmodus au
 Profil löst `updateBy` vorher auf). Eine Prüfung an der Route `import-export/process` reichte nicht: der Importer holt
 das Profil bei jedem Stapel neu, ein Profil lässt sich zwischen zwei Stapeln auf `user` umstellen. Eine Ausnahme im
 Ereignis lässt nur diese Zeile scheitern.
+
+## D21 - Was der Server ablehnt, bietet der Admin nicht an
+
+Der Admin zeigt nach einer Sperre nur seine allgemeine Fehlermeldung. Was der Server immer ablehnt, blendet die
+Foundation darum aus: "Installieren" an Erweiterungen (Shopware zeigt es auch bei abgeschalteter Verwaltung) und die
+Seite "Webhooks" (Kachel ausgegraut, Seite leer wie Integrationen). Shopwares eigener Hinweis "Erweiterungsverwaltung
+eingeschränkt" bleibt stehen. Was ein Besucher teilweise darf, bleibt offen: am eigenen Profil scheitert nur das Ändern
+von Benutzername, E-Mail und Kennwort.

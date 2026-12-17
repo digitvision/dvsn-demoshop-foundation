@@ -3,11 +3,11 @@
   "entryPoints": {
     "dvsn-demoshop-foundation": {
       "css": [
-        "/bundles/dvsndemoshopfoundation/administration/assets/dvsn-demoshop-foundation-D05PMMnK.css"
+        "/bundles/dvsndemoshopfoundation/administration/assets/dvsn-demoshop-foundation-DbGoKCQ3.css"
       ],
       "dynamic": [],
       "js": [
-        "/bundles/dvsndemoshopfoundation/administration/assets/dvsn-demoshop-foundation-BVfQl5rs.js"
+        "/bundles/dvsndemoshopfoundation/administration/assets/dvsn-demoshop-foundation-AH6D330a.js"
       ],
       "legacy": false,
       "preload": []

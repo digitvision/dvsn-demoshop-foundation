@@ -24,8 +24,8 @@ Alles, was noch zu tun ist, an einer Stelle; Erledigtes wird gestrichen, mit Dat
 
 ## 3. Sperren der Administration (3.0.0)
 
-- Auf `main` gepusht (17.12.2026, `82cb95d`), ohne Tag: die Demoshops holen weiter 2.0.0. Für die Shops: Tag `3.0.0`,
-  Packagist von Hand aktualisieren, Neuaufbau mit `rebuild.sh`, danach Überwachung und Admin-Anmeldung prüfen.
+- ~~Tag `3.0.0` setzen~~ (17.12.2026, auf `91a2e3d`, gepusht). Offen für die Shops: Packagist von Hand aktualisieren,
+  Neuaufbau mit `rebuild.sh`, danach Überwachung und Admin-Anmeldung prüfen.
 - ~~"Installieren" an einer nicht installierten Erweiterung (im Abbild das Sicherheits-Plugin) brachte mit 3.0.0 die
   Meldung "Runtime extension management is disabled"~~ (17.12.2026, Link ausgeblendet)
 - Neu im Admin sichtbar: Shopwares gelber Hinweis "Erweiterungsverwaltung eingeschränkt" auf "Meine Erweiterungen".

@@ -133,28 +133,34 @@ for (const link of links.slice(0, 3)) {
         buyPages.push(page.url().replace(origin, ''));
     }
 }
-// a product page of the start page first; one that needs a choice before it goes into the cart (a configurator) is
-// passed over for a product of the search
-await go('/search?search=SWDEMO');
-const searchHref = await page.locator('.product-box a.product-name').first().getAttribute('href', { timeout: 5000 }).catch(() => null);
-if (searchHref) {
-    buyPages.push(searchHref.replace(origin, ''));
-}
-let buyPage = null;
-for (const candidate of buyPages) {
-    await step('Storefront', 'In den Warenkorb', async () => {
-        await go(candidate);
-        await page.locator('.buy-widget .btn-buy').first().click({ timeout: 10000 });
-        await page.locator('.offcanvas.show, .alert-danger, .invalid-feedback').first().waitFor({ timeout: 20000 }).catch(() => null);
+// a product page of the start page first; one that needs a choice before it goes into the cart (a configurator, a
+// variant to pick) is passed over for the plain demo product (the search for its exact number leads straight to it),
+// then for the first product of a category of the main navigation that goes into the cart as it is
+await go('/');
+const fallbacks = ['/search?search=SWDEMO10001', ...await page.evaluate((origin) => [...document.querySelectorAll('.main-navigation-link[href]')]
+    .map((a) => a.href).filter((href) => href.startsWith(origin) && href !== origin + '/').slice(0, 4)
+    .map((href) => href.replace(origin, '')), origin).catch(() => [])];
+const cartFilled = () => page.request.get(origin + '/checkout/cart').then((r) => r.text())
+    .then((html) => /line-item-product|line-item-label/.test(html)).catch(() => false);
 
-        return null;
-    });
-    const filled = await page.request.get(origin + '/checkout/cart').then((r) => r.text()).then((html) => /line-item-product|line-item-label/.test(html)).catch(() => false);
-    if (filled) {
-        buyPage = candidate;
-        break;
+async function putIntoCart(candidates, name) {
+    for (const candidate of candidates) {
+        await step('Storefront', name, async () => {
+            await go(candidate);
+            await page.locator('.buy-widget .btn-buy:not([disabled])').first().click({ timeout: 10000 });
+            await page.locator('.offcanvas.show, .alert-danger, .invalid-feedback').first().waitFor({ timeout: 20000 }).catch(() => null);
+
+            return null;
+        });
+        if (await cartFilled()) {
+            return candidate;
+        }
     }
+
+    return null;
 }
+
+let buyPage = await putIntoCart([...buyPages, ...fallbacks], 'In den Warenkorb');
 result.buyPage = buyPage;
 if (buyPage) {
     await step('Storefront', 'Registrierung in der Kasse', async () => {
@@ -171,6 +177,11 @@ await step('Storefront', 'Anmeldung als Testkunde', async () => {
 
     return clickAndWait(page.locator('.login-form button[type=submit], .login-submit button').first());
 });
+// a product for guests only leaves the cart when the customer signs in
+if (buyPage && !await cartFilled()) {
+    buyPage = await putIntoCart(fallbacks, 'In den Warenkorb nach der Anmeldung');
+    result.buyPageAfterLogin = buyPage;
+}
 if (buyPage) {
     await step('Storefront', 'Kasse mit Demo-Hinweis', async () => {
         const status = await go('/checkout/confirm');

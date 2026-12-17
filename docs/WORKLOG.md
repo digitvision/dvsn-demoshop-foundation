@@ -17,3 +17,20 @@
 - Klickprobe mit dem Stand 2.0.0: 20 von 59 Fixtures gebaut und geklickt, alle starten, 17 ohne Fund. Zwei neu zu klicken
   (Klickweg nachgebessert: Fenster eines Plugins beantworten, Ausweichprodukt der Suche), eine ohne Bestellung wegen des
   Mindestbestellwerts ihres Plugins. Angehalten nach 20 Shops; Stand und Fortsetzung in `OFFENE-PUNKTE.md`.
+
+## 17.12.2026 10:53: Klickprobe abgeschlossen
+
+- Die übrigen Fixtures nacheinander gebaut und geklickt, je Shop 1 CPU und 2 GB (`CPUS=1 MEMORY=2g`); ein Shop braucht so
+  rund 2 bis 3 Minuten, Treuepunkte und Buchhaltung 5 bis 7.
+- Ergebnis: alle 59 Fixtures starten mit 2.0.0. 57 sind durchgeklickt, jedes Blatt angesehen; in keinem ein Fehler der
+  Foundation. Startseiten, Impressum mit Demo-Hinweis, vorausgefüllte Kunden- und Admin-Anmeldung, Registrierung mit
+  selbst geöffneter Anmeldung, Kasse mit Demo-Hinweis, Bestellung mit deutschen Positionen, Erweiterungen und
+  Einstellungen der Administration verhalten sich in allen Shops gleich.
+- Ohne Bestellung, als Zweck des jeweiligen Plugins: Mindestbestellwert 1.000 € (checkoutrule), zusätzliches
+  Pflicht-Häkchen in der Kasse (checkoutbuilder), Tickets mit Termin- und Platzwahl (event).
+- Klickweg nachgebessert (`klicken.mjs`): ein Fenster eines Plugins wird mit seinem Hauptknopf beantwortet; braucht das
+  erste Produkt eine Wahl, nimmt der Klickweg den Hauptartikel (Suche nach `SWDEMO10001`) oder das erste Produkt einer
+  Kategorie des Hauptmenüs; ist der Warenkorb nach der Anmeldung leer (Produkt nur für Gäste), legt er erneut ein Produkt
+  hinein. Damit liefen contextprompt, setconfigurator, productvariantselection, productrule und categoryrule mit allen
+  Prüfungen durch.
+- Offen geblieben: `OFFENE-PUNKTE.md`, Abschnitt 2.

@@ -2,7 +2,7 @@
 # runs the test suite of the plugin in throwaway containers, never in a shop of its own: the plugin rebuilds the shop it
 # is installed in.
 #
-# usage: tests/run.sh [unit|phpstan|integration|e2e|all]   (default all)
+# usage: tests/run.sh [unit|phpstan|integration|e2e|all|shop]   (default all; shop only builds the shop and leaves it running)
 #   unit, phpstan   php:8.4-cli with the shopware folder around the plugin mounted read-only (vendor with phpunit,
 #                   phpstan and the shopware rules)
 #   integration     a shop from the demo image demoshop-env:6.7 with this folder mounted read-only into custom/plugins,
@@ -79,5 +79,6 @@ case "$MODE" in
     integration) trap shop_stop EXIT; shop_start; integration ;;
     e2e) trap shop_stop EXIT; shop_start; e2e ;;
     all) unit; phpstan; trap shop_stop EXIT; shop_start; integration; e2e ;;
+    shop) shop_start ;;
     *) echo "unknown mode $MODE"; exit 2 ;;
 esac

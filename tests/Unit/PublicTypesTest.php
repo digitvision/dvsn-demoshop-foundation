@@ -35,11 +35,18 @@ class PublicTypesTest extends TestCase
     ];
 
     /**
-     * methods at the border to the DAL: they take and give the write payload of a seed script
+     * methods at the border to the DAL: they take the write payload of a seed script, of a route of the admin API or of
+     * an imported record
      *
      * @var list<string>
      */
     private const BORDER = [
+        'AdministratorGuardService::changesAdministrator',
+        'AdministratorGuardServiceInterface::changesAdministrator',
+        'PayloadInspectorService::containsId',
+        'PayloadInspectorService::containsNestedWrite',
+        'PayloadInspectorServiceInterface::containsId',
+        'PayloadInspectorServiceInterface::containsNestedWrite',
         'PlaceholderPatcherService::patchArray',
         'PlaceholderPatcherServiceInterface::patchArray',
     ];

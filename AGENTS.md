@@ -22,6 +22,7 @@ Teile der Administration.
    `/en`), Sprache der Administration Deutsch, Testkunde Max Mustermann.
 4. **Schutz der öffentlichen Administration.** Vorausgefüllte Anmeldung; Seiten wie Mailer, Store, Integrationen,
    Updates, Nutzungsdaten und Ersteinrichtung sind leer; Erweiterungen lassen sich weder hochladen noch deinstallieren.
+   Dieselben Sperren gelten serverseitig an der Admin-API (§2 "Sperren"), auch für Skripte, die Browser-Konsole und MCP.
 5. **Hinweise für Besucher.** Roter Hinweis "Demo-Shop" in der Kasse, vorausgefüllte Kundenanmeldung, auf der
    Registrierungsseite der Kasse öffnet sich die Anmeldung von selbst.
 6. **Fixture-Schnittstelle.** Drei öffentliche Dienste (`BaseService`, `OrderService`, `VariantService`), die ein
@@ -56,6 +57,28 @@ Array mit den Schlüsseln `de` und `en`.
 gibt: die älteste Storefront (`createdAt`, dann `id`), den Steuersatz der kleinsten Position, die älteste Regel mit der
 Bedingung "immer gültig". Fehlt der Datensatz, werfen sie mit Namen dessen, was fehlt.
 
+**Sperren.** Der Demo-Zugang `admin` ist Administrator, Shopware prüft für ihn keine Rechte. Was ein Demo-Shop behält,
+sperrt die Foundation darum serverseitig, in drei Schichten mit Shopwares eigenen Mitteln:
+1. *Erweiterungen zur Laufzeit aus:* `ExtensionManagementPass` setzt `shopware.deployment.runtime_extension_management`
+   auf `false`; Shopware lehnt Hochladen, Herunterladen, Installieren, Deinstallieren, Entfernen, Aktivieren,
+   Deaktivieren und Aktualisieren selbst ab und zeigt im Admin den Hinweis "Erweiterungsverwaltung eingeschränkt".
+2. *Schreibschutz je Entity:* 13 Entity-Erweiterungen (`AbstractWriteProtectionExtension`) geben `plugin`, `app` mit
+   seinen Teilen (`app_action_button`, `app_cms_block`, `app_flow_action`, `app_payment_method`, `app_script_condition`,
+   `app_template`), `script`, `webhook`, `integration`, `integration_role` und `system_config` den Schutz
+   `WriteProtection(Context::SYSTEM_SCOPE)`. Schreiben dürfen nur Konsole, Seed-Skripte und Shopwares Hintergrundarbeit;
+   jeder Weg der Admin-API (Datenrouten, `sync`, verschachtelt über andere Entities, Import, MCP) bekommt 403.
+   Ausnahme `integration`: auch der Benutzerkontext schreibt sie, weil Seed-Skripte sie mit `AdminApiSource` anlegen; so
+   entsteht eine Integration ohne Rechte (Administrator-Schalter nur im Systemkontext, `integration_role` gesperrt).
+3. *Ersetzte Routen* (`Resources/config/routes_overwrite.php`, gleicher Name, Pfad und dieselben Methoden wie im Kern):
+   `RefusalController` lehnt 25 Routen ab (Shopware-Konto und Ersteinrichtung, Installer und Plugin-Schalter des Updates,
+   Feature-Flags, App-Geheimnis und Shop-ID, Shopware-Dienste, Nutzungsdaten, Integration anlegen und ändern, MCP,
+   Kennwort der Wiederherstellung). `SettingController` und `AdministratorController` prüfen und reichen dann an Shopwares
+   Controller weiter: Einstellungen mit den Anfängen aus `Defaults/LockedSettings` werden nicht gespeichert, am
+   Benutzer `admin` (`Defaults/DemoAdministrator`) ändern sich nur Name, Titel, Sprache, Bild und Zeitzone, und die zwei
+   Routen, die im Systemkontext schreiben (eigenes Profil, Rollen), nehmen keine verschachtelten Daten an.
+Dazu lässt `ImportRecordSubscriber` jede Importzeile scheitern, die den Benutzer `admin` erreicht. Antwort einer Sperre
+der Foundation: 403 mit einem Code `DVSN_DEMOSHOP_FOUNDATION__LOCKED_*` (`LockedException`).
+
 **Zufall.** Gezogen wird nur in `RandomSelectorService` über `mt_rand()` (Stelle, Zahl, IDs), aus Listen, die bei jedem
 Lauf gleich sortiert sind (Produktnummer, Position, Name); ein Wächter-Test hält `mt_rand` aus allen anderen Dateien.
 Ein Seed-Skript mit `mt_srand()` bekommt so bei jedem Lauf dieselbe Auswahl, und seine eigenen Züge danach bleiben
@@ -86,9 +109,13 @@ vor Eltern).
 
 ```
 src/
-├── DvsnDemoshopFoundation.php                 ★ Hauptklasse: Pfad-Parameter, je Lebenszyklus-Schritt die Klasse aus Setup/
+├── DvsnDemoshopFoundation.php                 ★ Hauptklasse: Pfad-Parameter, Compiler-Pass, je Lebenszyklus-Schritt die Klasse aus Setup/
+├── Api/Controller/Lock/                       ★ ersetzte Routen der Admin-API: RefusalController, SettingController, AdministratorController
 ├── Core/Content/HomeElement/                  Entity des Startseiten-Elements (Definition, Entity, Collection)
 │   └── Aggregate/HomeElementTranslation/      Übersetzung (Definition, Entity, Collection)
+├── Core/Framework/                            Schreibschutz: DataAbstractionLayer/AbstractWriteProtectionExtension, Plugin/, App/ (7), Script/, Webhook/
+├── Core/System/                               Schreibschutz: Integration/ (Integration, Rolle), SystemConfig/
+├── DependencyInjection/Compiler/ExtensionManagementPass.php  ★ Erweiterungen zur Laufzeit aus
 ├── Migration/Migration1711363393.php          beide Tabellen
 ├── Service/
 │   ├── BaseService.php                        ★ Fixture-Schnittstelle: reicht an die Dienste darunter weiter
@@ -98,8 +125,9 @@ src/
 │   ├── Checkout/CheckoutNoticeService.php     legt den Hinweis "Demo-Shop" als Meldung in die Sitzung
 │   ├── Context/ContextBuilderService.php      Verkaufskanal-Kontext eines angemeldeten Kunden in der Sprache der Domain
 │   ├── Customer/CustomerCreatorService.php    Zufallskunde mit deutscher Adresse
-│   ├── Defaults/                              Testkunde, Vorgaben für Produkte, Namenslisten, Daten der T-Shirt-Varianten
+│   ├── Defaults/                              Testkunde, Demo-Zugang, gesperrte Einstellungen, Vorgaben für Produkte, Namenslisten, T-Shirt-Varianten
 │   ├── HomeElement/                           ★ Startseite: Writer, Loader, Registry der Elementtypen, Type/ (alert, content, products)
+│   ├── Lock/                                  ★ Wächter der Sperren: SettingGuard, AdministratorGuard, PayloadInspector, LockedException
 │   ├── Lookup/                                Nachschlagen: Sprachen, Storefront, Steuersatz, Regel, letzte Kategorie, Kunde
 │   ├── Order/                                 Zufallsbestellung über Warenkorb und Bestell-Route, Position mit Staffelpreis
 │   ├── Placeholder/PlaceholderPatcherService  ersetzt product-<Nummer>, language-de, language-en in Seed-Daten und SQL
@@ -116,11 +144,12 @@ src/
 │   ├── Controller/Home/HomeController.php     ★ Route `/` (`frontend.home.page`), ruft `HomePageLoader`
 │   ├── Controller/Content/ContentController.php  vier Rechtsseiten, je Route ein Aufruf
 │   └── Page/                                  Home/HomePage + HomePageLoader, Content/ImprintPage, PrivacyPolicyPage + ContentPageLoader
+├── Subscriber/Core/Content/ImportExport/Event/ImportRecordSubscriber.php  Importzeile an den Benutzer admin scheitert
 ├── Subscriber/Storefront/Page/Checkout/
 │   ├── Confirm/ConfirmNoticeSubscriber.php    Hinweis "Demo-Shop" auf "Bestellung abschließen"
 │   └── Finish/FinishNoticeSubscriber.php      Hinweis "Demo-Shop" nach der Bestellung
 └── Resources/
-    ├── config/                                services.xml mit services/*.xml, routes.xml
+    ├── config/                                services.xml mit services/*.xml, routes.xml, routes_overwrite.php (ersetzte Routen)
     ├── app/administration/src/module/         Überschreibungen der Kern-Administration (§8)
     ├── app/storefront/src/                    Skript für die Registrierungsseite der Kasse
     ├── views/administration/index.html.twig   vorausgefüllte Anmeldung der Administration
@@ -171,6 +200,16 @@ Medienverwaltung, dann entstehen die Farben Gelb und Grün, drei Farbwerte der F
 vier Varianten (`SWDEMO10005.7` bis `.10`) kommen dazu und jede Variante bekommt das Bild ihrer Farbe als Titelbild (Daten
 in `Defaults/TshirtVariants`).
 
+**H) Sperre an der Admin-API.** Anfrage an eine ersetzte Route → `RefusalController::refuse()` wirft
+`LockedException::route()`; oder `SettingController` sammelt die Schlüssel (bei `/batch` je Verkaufskanal) →
+`SettingGuardService::lockedKeys()` (Zeichen außer Buchstaben, Ziffern, Punkt, Bindestrich, Unterstrich oder ein Anfang
+aus `LockedSettings`, ohne Groß-/Kleinschreibung) → leer: weiter an `SystemConfigController`; oder
+`AdministratorController` → `PayloadInspectorService::containsNestedWrite()` (eigenes Profil, Rollen) und
+`AdministratorGuardService::changesAdministrator()` (ID des Benutzers `admin` per Name, am eigenen Datensatz nur die
+Felder aus `DemoAdministrator::CHANGEABLE_FIELDS` als einfache Werte, an jedem anderen Datensatz die ID von `admin`
+nirgends im Inhalt) → weiter an Shopwares `UserController`. Schreibvorgänge der Datenschicht prüft Shopwares
+`EntityProtectionValidator` gegen die Schutze der Entity-Erweiterungen.
+
 ## 6. Plugin-Konfiguration
 
 Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es installiert ist.
@@ -182,6 +221,31 @@ Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es ins
   Sprache der Administration), und `Setup\Uninstall` verweigert die Deinstallation immer, auch mit "Daten behalten".
 - **Die Startseiten-Route trägt den Namen der Kern-Route** `frontend.home.page`; sie ersetzt Shopwares Startseite, solange
   das Plugin aktiv ist. `routes.xml` lädt alle Controller unter `Storefront/Controller/**/`.
+
+### Sperren
+- **Ersetzte Routen gelten nur, solange Shopware dieselbe Route hat.** `routes_overwrite.php` lädt `Api/Controller/` nach
+  den Routen des Kerns; eine Route gleichen Namens tritt an die Stelle der Kern-Route. Benennt Shopware eine Route um oder
+  ändert den Pfad, schlägt `RouteContractTest` an (Name, Pfad, Methoden, bei den weiterreichenden Routen auch Rechte).
+- **Schlüssel der Einstellungen vergleicht die Datenbank ohne Groß-/Kleinschreibung und Akzente** (`utf8mb4_unicode_ci`):
+  `CORE.mäilerſettings.HOST` ist dort `core.mailerSettings.host`, und Shopware ersetzt beim Speichern die Zeile. Darum
+  vergleicht `SettingGuardService` klein geschrieben und lehnt jedes andere Zeichen als Buchstaben, Ziffern, Punkt,
+  Bindestrich und Unterstrich ab.
+- **Shopware schreibt das eigene Profil und Rollen im Systemkontext**, an jedem Schreibschutz vorbei; verschachtelte Daten
+  (etwa `avatarMedia.paymentMethods[].plugin`) würden so jede Entity erreichen. Diese Routen nehmen darum nur einfache
+  Werte und Listen einfacher Werte an (`privileges`).
+- **Kind-Datensätze erben den Fremdschlüssel:** `accessKeys[].user` ohne ID schreibt in den Elternbenutzer. Am Benutzer
+  `admin` gilt deshalb eine Positivliste einfacher Felder, nicht eine Sperrliste.
+- **Geschützte Entities schreibt nur der Systemkontext:** Import und MCP schreiben mit dem Kontext des
+  Besuchers im Benutzerkontext (`user`), Datenrouten und `sync` im Kontext `crud`. Ein Seed-Skript, das mit
+  `AdminApiSource` Plugins, Apps, Webhooks oder Einstellungen über die DAL schreibt, bekommt 403; über
+  `SystemConfigService` bleibt jede Einstellung schreibbar. Integrationen sind ausgenommen: die Performance-Fixture legt
+  eine mit `AdminApiSource` an.
+- **Geprüft sind Shopwares Routen.** Ein Plugin, das Anfragedaten ungeprüft im Systemkontext schreibt, ginge am
+  Schreibschutz vorbei; die Demo-Plugins schreiben im Systemkontext nur selbst gebaute Daten.
+- **Der Admin zeigt bei einer Sperre seine eigene Meldung** (etwa "Deine Profilinformationen konnten nicht gespeichert
+  werden"); den Grund nennt nur die Antwort der API.
+- **"Installieren" an einer nicht installierten Erweiterung** (im Abbild das Sicherheits-Plugin) zeigt Shopware auch bei
+  abgeschalteter Verwaltung; ein Klick bringt "Runtime extension management is disabled".
 
 ### Fixture-Schnittstelle
 - **Signaturen sind Vertrag** - Seed-Skripte rufen die Methoden mit Positionsargumenten und lesen die Rückgaben
@@ -211,7 +275,8 @@ Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es ins
 ### Build & Befehle
 - **Admin-JS:** `docs/werkzeug/admin-bauen.sh` (baut nur dieses Plugin, ohne Installation).
 - **Storefront-JS:** `bin/build-storefront.sh` in einem Shop mit installiertem Plugin.
-- **Tests:** `tests/run.sh [unit|phpstan|integration|e2e|all]`, nur in Wegwerf-Containern.
+- **Tests:** `tests/run.sh [unit|phpstan|integration|e2e|all]`, nur in Wegwerf-Containern; `tests/run.sh shop` baut nur
+  den Wegwerf-Shop und lässt ihn stehen.
 - **Cache/Container/Snippets:** `bin/console cache:clear`.
 
 ## 8. Bedienung (Storefront + Admin)
@@ -233,4 +298,9 @@ Das Plugin hat keine Konfiguration (keine `config.xml`); es wirkt, sobald es ins
   ausgegraut; die Seiten Mailer, Store, Integrationen, Nutzungsdaten, Updates und Ersteinrichtung bleiben leer, auch über
   die Adresse.
 - **Erweiterungen**: kein Hochladen, keine Reiter Themes, Empfehlungen und Konto; an keiner Erweiterung Deaktivieren,
-  Entfernen, Deinstallieren oder Aktualisieren; die Store-Seite aktiviert nichts.
+  Entfernen, Deinstallieren oder Aktualisieren; die Store-Seite aktiviert nichts; oben Shopwares gelber Hinweis
+  "Erweiterungsverwaltung eingeschränkt".
+- **Benutzer `admin`**: Name, Titel, Sprache, Bild und Zeitzone lassen sich ändern; Benutzername, Kennwort, E-Mail, aktiv
+  und Administrator nicht, löschen auch nicht. Andere Benutzer und Rollen bleiben frei.
+- **Einstellungen**: jede Einstellungsseite und jede Plugin-Konfiguration speichert, außer Mailversand, Shopware-Konto,
+  Updates, Nutzungsdaten, Ersteinrichtung, Dienste und Shop-ID der Apps.

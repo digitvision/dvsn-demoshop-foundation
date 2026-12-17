@@ -116,3 +116,68 @@ Ablauf ("Contact form sent") bleibt aus.
 Die Anmeldeseite der Administration lädt keine Plugin-Skripte (`bootLogin()` ohne `loadPlugins`), darum steht die
 Vorbelegung als Skript in `views/administration/index.html.twig`, angehängt an `parent()`. Den Block des Kerns zu kopieren
 hieße, jede Ergänzung des Kerns daran zu verlieren (Ladebildschirm, Startwerte).
+
+## D15 - Sperren der Administration serverseitig, mit Shopwares Mitteln
+
+Der Demo-Zugang bleibt Administrator; was ein Demo-Shop behält, sperrt die Foundation an der Admin-API in drei Schichten
+(AGENTS.md §2 "Sperren"): Shopwares Schalter für die Erweiterungsverwaltung, Schreibschutz je Entity, ersetzte Routen.
+Nachgewiesen im Wegwerf-Shop mit dem Demo-Zugang (Konzept `konzepte/KONZEPT-SPERREN.md`): fremdes Plugin hochladen,
+installieren und aktivieren; Foundation über drei Wege abschalten; Mailversand und Mailserver über Einstellungen,
+verschachtelt über den Verkaufskanal und über einen Import; Benutzer `admin` über Kennwort, Profil und Import
+ausgesperrt; Integration mit Administratorrecht; beliebige Daten über MCP. **Verworfen:**
+- *Demo-Zugang als Rolle statt Administrator:* `system_config:update` gilt für alle Schlüssel zugleich (die
+  Plugin-Konfiguration bräuchte es), die Rechte-Schlüssel des Admins (`product.editor` …) kennt nur das Admin-JS, und
+  Seiten wie "Benutzer & Rechte" prüfen auf Administrator.
+- *Ein Validator auf `PreWriteValidationEvent`:* fängt alles, ist aber ein Listener auf alle Schreibvorgänge des Shops.
+  Shopware bietet für den Schutz einer Entity `EntityExtension::extendProtections()`.
+- *Kern-Controller dekorieren:* Routen zeigen auf Klasse und Methode; ein Dekorator müsste die Klasse erweitern.
+
+## D16 - Erweiterungen über Shopwares Schalter, gesetzt im Compiler-Pass
+
+`shopware.deployment.runtime_extension_management: false` ist Shopwares Schalter für Shops, deren Erweiterungen mit dem
+Deployment kommen: Shopware lehnt die acht Aktionen der Erweiterungsverwaltung selbst ab und blendet sie im Admin aus.
+Ein Demo-Shop bekommt seine Erweiterungen beim Bau. Gesetzt wird der Parameter in `ExtensionManagementPass`, weil eine
+Plugin-Konfiguration unter `Resources/config/packages/` in den Plugins bewusst nicht geladen wird und ein Parameter in
+`services.xml` von der Konfiguration des Kerns überschrieben würde. Konsole und Seed-Skripte prüfen den Schalter nicht.
+
+## D17 - Schreibschutz nur für den Systemkontext
+
+`WriteProtection(Context::SYSTEM_SCOPE)`, nicht `(SYSTEM_SCOPE, USER_SCOPE)` wie bei Shopwares Benutzern: Import und
+MCP schreiben mit dem Kontext des Besuchers im Benutzerkontext. Gemessen: ein Import mit Profil auf `system_config`
+schaltete den Mailversand an. Kein Dienst der Demo-Plugins schreibt diese Entities zur Laufzeit über die DAL (gesucht in
+allen Plugins unter `custom/plugins/Dvsn*`, nur lesende Zugriffe); `SystemConfigService` schreibt an der DAL vorbei, die
+Einstellungsseiten bleiben bedienbar. Geschützt sind die Entities, über die Code oder Daten den Shop verlassen oder
+Plugins ausfallen: `plugin`, `app` und seine Teile mit Vorlage, Skript oder Adresse, `script`, `webhook`,
+`integration`, `integration_role`, `system_config`. Ohne Schutz bleiben Übersetzungen, App-Snippets, App-Ereignisse und
+App-Versandarten (nur Text oder Kennungen).
+
+**Ausnahme `integration`:** `WriteProtection(SYSTEM_SCOPE, USER_SCOPE)`. Die Performance-Fixture legt ihre Integration
+"Warenwirtschaft (ERP)" mit `AdminApiSource` an und brach mit dem reinen Systemschutz ab (Lauf `gesamtprobe/lauf.sh`).
+Im Benutzerkontext bekommt eine Integration weder den Schalter "Administrator" (`WriteProtected` für den Systemkontext)
+noch eine Rolle (`integration_role` bleibt System), sie hat also keine Rechte; Datenrouten und `sync` (`crud`) bleiben
+zu, die eigenen Routen der Integrationen lehnt `RefusalController` ab. Gesucht in allen 59 Fixtures: keine andere
+schreibt eine geschützte Entity.
+
+## D18 - Ersetzte Routen in routes_overwrite.php, Weiterreichen an den Kern-Controller
+
+Shopware lädt `Resources/config/routes_overwrite.php` nach den Routen des Kerns; eine Route gleichen Namens ersetzt die
+Kern-Route. Die prüfenden Controller rufen danach die Methode des Kern-Controllers (`SystemConfigController`,
+`UserController`), damit dessen Logik nicht nachgebaut wird; nur deren Konstruktoren sind `@internal`, die Klassen
+nicht. Abgelehnt werden nur Aktionen, die schreiben oder nach außen gehen; lesende Routen (Update prüfen, Store-Listen)
+bleiben, weil der Admin sie beim Laden ruft. `RouteContractTest` vergleicht Name, Pfad und Methoden mit dem Kern.
+
+## D19 - Demo-Zugang über eine Positivliste und die ID im Inhalt
+
+Am Benutzer `admin` sind nur Vorname, Nachname, Titel, Sprache, Bild und Zeitzone als einfache Werte frei. Eine
+Sperrliste reichte nicht: ein Kind-Datensatz übernimmt den Fremdschlüssel des Elternteils (`accessKeys[].user` ohne ID
+schreibt in `admin`). An jedem anderen Datensatz (anderer Benutzer, Rolle, Importzeile) wird abgelehnt, wenn die ID von
+`admin` irgendwo im Inhalt steht; eine Zeile, die nur auf `admin` verweist (etwa `createdById`), scheitert dabei mit.
+Die Sprache bleibt frei wie Name und Bild.
+Der Benutzer wird über den Namen gefunden, den Shopware im Entwicklungsmodus auf der Anmeldeseite vorbelegt.
+
+## D20 - Import über das Ereignis je Datensatz
+
+`ImportExportBeforeImportRecordEvent` gehört zu genau einem Ablauf und trägt die endgültige ID des Datensatzes (das
+Profil löst `updateBy` vorher auf). Eine Prüfung an der Route `import-export/process` reichte nicht: der Importer holt
+das Profil bei jedem Stapel neu, ein Profil lässt sich zwischen zwei Stapeln auf `user` umstellen. Eine Ausnahme im
+Ereignis lässt nur diese Zeile scheitern.

@@ -3,6 +3,19 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
     <services>
+        <service id="Dvsn\DemoshopFoundation\Api\Controller\Lock\AdministratorController" public="true">
+            <argument type="service" id="Shopware\Core\Framework\Api\Controller\UserController"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lock\AdministratorGuardService"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lock\PayloadInspectorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Api\Controller\Lock\RefusalController" public="true"/>
+
+        <service id="Dvsn\DemoshopFoundation\Api\Controller\Lock\SettingController" public="true">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\Api\SystemConfigController"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lock\SettingGuardService"/>
+        </service>
+
         <service id="Dvsn\DemoshopFoundation\Storefront\Controller\Content\ContentController" public="true">
             <argument type="service" id="Dvsn\DemoshopFoundation\Storefront\Page\Content\ContentPageLoader"/>
             <call method="setContainer">

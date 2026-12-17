@@ -21,3 +21,16 @@ Alles, was noch zu tun ist, an einer Stelle; Erledigtes wird gestrichen, mit Dat
 - DvsnEvent: einmal vollständig geklickt (ohne Bestellung, der Shop führt nur Tickets mit Termin- und Platzwahl); der
   Lauf mit dem nachgebesserten Klickweg wurde abgebrochen.
 - ~~Klickprobe 2.0.0 mit allen 59 Fixtures~~ (17.12.2026, siehe `WORKLOG.md`)
+
+## 3. Sperren der Administration (2.1.0)
+
+- Nicht veröffentlicht: der Stand liegt lokal auf `main`, ohne Tag.
+- "Installieren" an einer nicht installierten Erweiterung: Shopware zeigt den Link auch bei abgeschalteter
+  Erweiterungsverwaltung, ein Klick bringt die Meldung "Runtime extension management is disabled". Im Abbild betrifft das
+  das Sicherheits-Plugin. Mit 2.0.0 ließ es sich installieren. Offen, ob die Foundation den Link ausblendet.
+- Neu im Admin sichtbar: Shopwares gelber Hinweis "Erweiterungsverwaltung eingeschränkt" auf "Meine Erweiterungen".
+- Einstellungen, "Webhooks" (ab Shopware 6.7.17, Kachel nicht ausgegraut): die Seite listet Webhooks und bietet
+  Aktiv-Schalter, Signatur-Secret und Löschen, kein Anlegen. Webhooks lassen sich nicht mehr anlegen, die Liste bleibt
+  leer. Nur der Performance-Shop hat Webhooks (157 der Shopware-Dienste, live gezählt); dort lehnt der Schreibschutz
+  Speichern und Löschen ab, der Admin meldet dann seinen Fehler (abgeleitet, im Shop nicht geklickt). Offen, ob die
+  Kachel ausgegraut wird wie Integrationen.

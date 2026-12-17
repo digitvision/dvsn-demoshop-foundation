@@ -48,3 +48,26 @@
   11:37; kein Shop brauchte den zweiten Versuch.
 - Alle 59 Shops laufen, in allen ist die Foundation 2.0.0 installiert (`plugin:list` je Container).
 - Überwachung (`demoshop-check`): 354 Prüfungen, `failed: 0`. Anmeldung der Administration im Browser: 59 von 59 OK.
+
+## 17.12.2026 13:40: Sperren der Administration (2.1.0)
+
+- Lücken im Wegwerf-Shop mit dem Demo-Zugang selbst ausgenutzt (Tabelle in `konzepte/KONZEPT-SPERREN.md`): fremdes Plugin
+  hochgeladen, installiert und aktiviert; Foundation über Erweiterungs-Route, Datenroute, `sync` und verschachtelt über
+  eine Zahlungsart abgeschaltet; Mailversand und Mailserver über Einstellungen, über den Verkaufskanal und über einen
+  Import gesetzt; Benutzer `admin` über das Kennwort und über einen Import (umbenannt, abgeschaltet) ausgesperrt;
+  Integration mit Administratorrecht angelegt; über MCP ein Plugin abgeschaltet.
+- Gebaut: Shopwares Schalter für die Erweiterungsverwaltung (Compiler-Pass), Schreibschutz für 13 Entities, 33 ersetzte
+  Routen in `routes_overwrite.php` (25 abgelehnt, 8 geprüft und weitergereicht), Prüfung der Importzeilen. Version 2.1.0.
+- Beim Bau gefunden und mit gesperrt: Schlüssel der Einstellungen vergleicht die Datenbank ohne Groß-/Kleinschreibung und
+  Akzente; eigenes Profil und Rollen schreibt Shopware im Systemkontext, verschachtelt an jedem Schutz vorbei; Kinder
+  eines Benutzers übernehmen seinen Fremdschlüssel.
+- Tests: Unit 110, PHPStan 0, Integration 74 (davon 15 zu den Sperren über HTTP mit dem Demo-Zugang), E2E 16 (davon 4
+  neu: Erweiterungsseite ohne Fehler, Einstellung speichert, E-Mail von `admin` abgelehnt, Nachname von `admin` speichert).
+- Fixtures mit Admin-Kontext oder tiefen Eingriffen mit der neuen Foundation gebaut (`gesamtprobe/lauf.sh`, Lauf
+  `sperren`): Event, Loyalty, Retouren, Mandanten, Shield, Staging ohne Fehler, alle Seiten 200. Performance brach am
+  Anlegen ihrer Integration mit `AdminApiSource` ab; Integrationen schreibt seitdem auch der Benutzerkontext (D17).
+  Danach kam sie bis zu ihrer Bildprüfung über die öffentliche Adresse, an der sie im Prüf-Container auch mit 2.0.0
+  scheitert.
+- Live gezählt: nur der Performance-Shop hat Webhooks (157, Shopware-Dienste).
+- Offen: `OFFENE-PUNKTE.md`, Abschnitt 3.
+

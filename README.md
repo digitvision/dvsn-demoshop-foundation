@@ -13,7 +13,7 @@ administration) and the plugin cannot be uninstalled.
 - Installation: mail delivery off, English domain under `/en`, German administration, test customer `max@mustermann.de`
 - Storefront: prefilled login of the test customer, demo notice in the checkout
 - Administration: prefilled login; extensions can be neither uploaded nor removed; mailer, store, integrations, updates,
-  usage data and first run wizard are closed
+  usage data and first run wizard are closed, in the interface and at the admin API
 - Services for seed scripts: `BaseService`, `OrderService`, `VariantService`
 
 ## Requirements
@@ -52,7 +52,8 @@ None.
 
 ## Development
 
-`tests/run.sh [unit|phpstan|integration|e2e|all]` runs the tests in throwaway containers of the demo image.
+`tests/run.sh [unit|phpstan|integration|e2e|all]` runs the tests in throwaway containers of the demo image;
+`tests/run.sh shop` only builds the throwaway shop and leaves it running.
 
 ## Support
 

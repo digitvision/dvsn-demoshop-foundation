@@ -6,6 +6,7 @@
         <import resource="./services/service.xml"/>
         <import resource="./services/controller.xml"/>
         <import resource="./services/entity-definition.xml"/>
+        <import resource="./services/entity-extension.xml"/>
         <import resource="./services/subscriber.xml"/>
     </imports>
 </container>

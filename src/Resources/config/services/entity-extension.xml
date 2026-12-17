@@ -1,0 +1,58 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\App\AppActionButtonExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\App\AppCmsBlockExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\App\AppExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\App\AppFlowActionExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\App\AppPaymentMethodExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\App\AppScriptConditionExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\App\AppTemplateExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\Plugin\PluginExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\Script\ScriptExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\Framework\Webhook\WebhookExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\System\Integration\IntegrationExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\System\Integration\IntegrationRoleExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Core\System\SystemConfig\SystemConfigExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+    </services>
+</container>

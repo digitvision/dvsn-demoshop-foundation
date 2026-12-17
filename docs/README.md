@@ -22,7 +22,8 @@ nur dann ein Befund, wenn er neue Information trägt.
 - `AGENTS-DECISIONS.md`: jede neue Entscheidung, bevor oder während sie gebaut wird.
 - `OFFENE-PUNKTE.md`: neue Punkte eintragen, erledigte durchstreichen.
 - `../AGENTS.md`: nachziehen, sobald sich der IST-Zustand ändert.
-- `konzepte/`: ein Konzept je größerem Vorhaben, jede Datei mit Statuskopf (heute keins).
+- `konzepte/`: ein Konzept je größerem Vorhaben, jede Datei mit Statuskopf: `KONZEPT-SPERREN.md` (Sperren der
+  Administration an der Admin-API).
 
 **Arbeitsort:** entwickelt wird in diesem Repo im Plugin-Ordner von sw67, dort aber **nie installiert** (das Plugin
 baut einen Shop um). Getestet wird nur in Wegwerf-Containern aus dem Demo-Abbild `demoshop-env:6.7`, die den Ordner

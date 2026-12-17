@@ -115,6 +115,15 @@
             <tag name="dvsn_demoshop_foundation.home_element_type"/>
         </service>
 
+        <service id="Dvsn\DemoshopFoundation\Service\Lock\AdministratorGuardService">
+            <argument type="service" id="user.repository"/>
+            <argument type="service" id="Dvsn\DemoshopFoundation\Service\Lock\PayloadInspectorService"/>
+        </service>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Lock\PayloadInspectorService"/>
+
+        <service id="Dvsn\DemoshopFoundation\Service\Lock\SettingGuardService"/>
+
         <service id="Dvsn\DemoshopFoundation\Service\Lookup\CategoryLookupService">
             <argument type="service" id="category.repository"/>
         </service>

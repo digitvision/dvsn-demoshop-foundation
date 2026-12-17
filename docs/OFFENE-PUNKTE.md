@@ -24,7 +24,8 @@ Alles, was noch zu tun ist, an einer Stelle; Erledigtes wird gestrichen, mit Dat
 
 ## 3. Sperren der Administration (2.1.0)
 
-- Nicht veröffentlicht: der Stand liegt lokal auf `main`, ohne Tag.
+- Auf `main` gepusht (17.12.2026, `82cb95d`), ohne Tag: die Demoshops holen weiter 2.0.0. Für die Shops: Tag `2.1.0`,
+  Packagist von Hand aktualisieren, Neuaufbau mit `rebuild.sh`, danach Überwachung und Admin-Anmeldung prüfen.
 - ~~"Installieren" an einer nicht installierten Erweiterung (im Abbild das Sicherheits-Plugin) brachte mit 2.1.0 die
   Meldung "Runtime extension management is disabled"~~ (17.12.2026, Link ausgeblendet)
 - Neu im Admin sichtbar: Shopwares gelber Hinweis "Erweiterungsverwaltung eingeschränkt" auf "Meine Erweiterungen".

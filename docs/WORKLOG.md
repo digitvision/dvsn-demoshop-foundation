@@ -49,7 +49,7 @@
 - Alle 59 Shops laufen, in allen ist die Foundation 2.0.0 installiert (`plugin:list` je Container).
 - Überwachung (`demoshop-check`): 354 Prüfungen, `failed: 0`. Anmeldung der Administration im Browser: 59 von 59 OK.
 
-## 17.12.2026 13:40: Sperren der Administration (2.1.0)
+## 17.12.2026 13:40: Sperren der Administration (3.0.0)
 
 - Lücken im Wegwerf-Shop mit dem Demo-Zugang selbst ausgenutzt (Tabelle in `konzepte/KONZEPT-SPERREN.md`): fremdes Plugin
   hochgeladen, installiert und aktiviert; Foundation über Erweiterungs-Route, Datenroute, `sync` und verschachtelt über
@@ -57,7 +57,7 @@
   Import gesetzt; Benutzer `admin` über das Kennwort und über einen Import (umbenannt, abgeschaltet) ausgesperrt;
   Integration mit Administratorrecht angelegt; über MCP ein Plugin abgeschaltet.
 - Gebaut: Shopwares Schalter für die Erweiterungsverwaltung (Compiler-Pass), Schreibschutz für 13 Entities, 33 ersetzte
-  Routen in `routes_overwrite.php` (25 abgelehnt, 8 geprüft und weitergereicht), Prüfung der Importzeilen. Version 2.1.0.
+  Routen in `routes_overwrite.php` (25 abgelehnt, 8 geprüft und weitergereicht), Prüfung der Importzeilen. Version 3.0.0.
 - Beim Bau gefunden und mit gesperrt: Schlüssel der Einstellungen vergleicht die Datenbank ohne Groß-/Kleinschreibung und
   Akzente; eigenes Profil und Rollen schreibt Shopware im Systemkontext, verschachtelt an jedem Schutz vorbei; Kinder
   eines Benutzers übernehmen seinen Fremdschlüssel.

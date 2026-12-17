@@ -29,7 +29,7 @@
 - the login page of the administration keeps the loading screen and the start values of shopware
 - removed the test routes and the setting "activate plugin"
 
-# 2.1.0
+# 3.0.0
 
 - the administration of a demo shop is locked on the server, not only in the interface: extensions are managed only by
   the deployment, plugins, apps, integrations, webhooks and settings are no data of the admin API, and the routes of the

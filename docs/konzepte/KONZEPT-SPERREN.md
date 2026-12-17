@@ -1,6 +1,6 @@
 # Konzept: Sperren im Admin eines Demoshops
 
-Status: umgesetzt in 3.0.0, auf `main`, ohne Tag
+Status: umgesetzt in 3.0.0, Nachträge in 3.0.1
 
 ## Ausgangslage
 

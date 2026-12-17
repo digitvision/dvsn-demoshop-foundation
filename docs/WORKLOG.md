@@ -95,3 +95,8 @@
   Abschlussprüfung 10 von 10. Kopie mit Foundation 3.0.0 und DvsnStaging 3.0.4, Mailversand aus, `/beispiel/`,
   `/beispiel/en`, `/beispiel/admin` mit 200.
 
+## 17.12.2026 16:00: Version 3.0.1
+
+- Die Nachträge aus der Angriffsprobe (Startseite, Medien-URL, Benachrichtigungen) als 3.0.1; 3.0.0 bleibt auf
+  `91a2e3d`, Packagist kennt sie, kein Shop nutzt sie.
+

@@ -25,10 +25,11 @@ Alles, was noch zu tun ist, an einer Stelle; Erledigtes wird gestrichen, mit Dat
   Lauf mit dem nachgebesserten Klickweg wurde abgebrochen.
 - ~~Klickprobe 2.0.0 mit allen 59 Fixtures~~ (17.12.2026, siehe `WORKLOG.md`)
 
-## 3. Sperren der Administration (3.0.0)
+## 3. Sperren der Administration (3.0.0, 3.0.1)
 
-- ~~Tag `3.0.0` setzen~~ (17.12.2026, auf `91a2e3d`, gepusht). Offen für die Shops: Packagist von Hand aktualisieren,
-  Neuaufbau mit `rebuild.sh`, danach Überwachung und Admin-Anmeldung prüfen.
+- ~~Tag `3.0.0` setzen~~ (17.12.2026, auf `91a2e3d`, gepusht; Packagist aktualisiert, von keinem Shop genutzt).
+- ~~Tag `3.0.1` setzen~~ (17.12.2026, mit den Nachträgen aus der Angriffsprobe). Offen für die Shops: Packagist von Hand
+  aktualisieren, Neuaufbau mit `rebuild.sh`, danach Überwachung und Admin-Anmeldung prüfen.
 - ~~"Installieren" an einer nicht installierten Erweiterung (im Abbild das Sicherheits-Plugin) brachte mit 3.0.0 die
   Meldung "Runtime extension management is disabled"~~ (17.12.2026, Link ausgeblendet)
 - Neu im Admin sichtbar: Shopwares gelber Hinweis "Erweiterungsverwaltung eingeschränkt" auf "Meine Erweiterungen".

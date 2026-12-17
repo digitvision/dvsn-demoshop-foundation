@@ -41,3 +41,10 @@
 - Packagist von Hand aktualisiert; `repo.packagist.org/p2/dvsn/demoshop-foundation.json` liefert 2.0.0 als neueste
   Version (Stand `e186541`). Die Fixtures holen die Foundation ohne Versionsangabe, also gilt 2.0.0 ab der nächsten Nacht in
   allen 59 Shops.
+
+## 17.12.2026 11:43: Demoshops mit 2.0.0 neu aufgebaut
+
+- Neuaufbau aller Demoshops mit `/root/demoshop-setup/rebuild.sh` auf dem Server (Gruppen zu acht, wie nachts), 11:02 bis
+  11:37; kein Shop brauchte den zweiten Versuch.
+- Alle 59 Shops laufen, in allen ist die Foundation 2.0.0 installiert (`plugin:list` je Container).
+- Überwachung (`demoshop-check`): 354 Prüfungen, `failed: 0`. Anmeldung der Administration im Browser: 59 von 59 OK.

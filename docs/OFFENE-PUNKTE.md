@@ -8,8 +8,8 @@ Alles, was noch zu tun ist, an einer Stelle; Erledigtes wird gestrichen, mit Dat
 
 - ~~Tag `2.0.0` setzen, Packagist aktualisieren~~ (17.12.2026; Packagist wird von Hand aktualisiert, es gibt keinen
   automatischen Abgleich mit GitHub)
-- Am Morgen nach der ersten Nacht mit 2.0.0 (18.12.2026) in allen 59 Shops Überwachung und Anmeldung der Administration im
-  Browser prüfen. Rückweg: die vorige Version fest in der `compose.yml` eintragen.
+- ~~Alle 59 Shops mit 2.0.0 neu aufbauen, Überwachung und Anmeldung der Administration im Browser prüfen~~ (17.12.2026,
+  Neuaufbau mit `rebuild.sh` auf dem Server). Rückweg bei Bedarf: die vorige Version fest in der `compose.yml` eintragen.
 
 ## 2. Nach der Klickprobe ungeprüft
 

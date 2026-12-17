@@ -34,3 +34,10 @@
   hinein. Damit liefen contextprompt, setconfigurator, productvariantselection, productrule und categoryrule mit allen
   Prüfungen durch.
 - Offen geblieben: `OFFENE-PUNKTE.md`, Abschnitt 2.
+
+## 17.12.2026 10:59: Release 2.0.0
+
+- Tag `2.0.0` auf `e186541` (main), auf GitHub gepusht.
+- Packagist von Hand aktualisiert; `repo.packagist.org/p2/dvsn/demoshop-foundation.json` liefert 2.0.0 als neueste
+  Version (Stand `e186541`). Die Fixtures holen die Foundation ohne Versionsangabe, also gilt 2.0.0 ab der nächsten Nacht in
+  allen 59 Shops.

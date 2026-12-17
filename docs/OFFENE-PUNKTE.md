@@ -6,9 +6,10 @@ Alles, was noch zu tun ist, an einer Stelle; Erledigtes wird gestrichen, mit Dat
 
 ## 1. Release 2.0.0
 
-Tag `2.0.0` auf den Release-Commit. Ein Tag gilt in der nächsten Nacht für alle 59 Shops (D3). Am Morgen danach in allen
-Shops Überwachung und Anmeldung der Administration im Browser prüfen. Rückweg: die vorige Version fest in der
-`compose.yml` eintragen.
+- ~~Tag `2.0.0` setzen, Packagist aktualisieren~~ (17.12.2026; Packagist wird von Hand aktualisiert, es gibt keinen
+  automatischen Abgleich mit GitHub)
+- Am Morgen nach der ersten Nacht mit 2.0.0 (18.12.2026) in allen 59 Shops Überwachung und Anmeldung der Administration im
+  Browser prüfen. Rückweg: die vorige Version fest in der `compose.yml` eintragen.
 
 ## 2. Nach der Klickprobe ungeprüft
 
